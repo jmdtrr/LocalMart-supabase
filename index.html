@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LocalMart</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="icon" href="assets/favicon.svg">
+  </head>
+  <body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <!-- Logo -->
+                <a href="#home" class="logo">
+                    <div class="logo-icon">
+                        <svg class="store-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+                            <polyline points="9,22 9,12 15,12 15,22"></polyline>
+                        </svg>
+                    </div>
+                    <span class="logo-text">LocalMart</span>
+                </a>
+
+                <!-- Desktop Navigation -->
+                <nav class="nav-desktop">   
+                    <a href="product-browsing.html" class="nav-link">Browse Products</a>
+                    <button class="nav-link" onclick="scrollToSection('featured-vendors')">Featured Vendors</button>
+                    <button class="nav-link" onclick="scrollToSection('categories')">Categories</button>
+                </nav>
+
+                <!-- Search Bar -->
+                <div class="search-container">
+                    <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="11" cy="11" r="8"></circle>
+                        <path d="m21 21-4.35-4.35"></path>
+                    </svg>
+                    <input type="search" placeholder="Search products, vendors..." class="search-input">
+                </div>
+
+                <!-- Right Side Actions -->
+                <div class="header-actions">
+                    <!-- Customer/Dashboard Button -->
+                    <a href="javascript:void(0)" onclick="handleCustomerArea()" class="role-badge-button">
+                        <svg class="role-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18" aria-hidden="true">
+                            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                            <circle cx="12" cy="7" r="4"></circle>
+                        </svg>
+                        <span>Customer Area</span>
+                    </a>
+
+                    <!-- Login Button -->
+                    <a href="customer-login.html" class="dashboard-button btn btn-outline btn-sm">Login</a>
+
+                    <!-- Mobile Menu Toggle -->
+                    <button class="mobile-menu-toggle" aria-label="Open menu" aria-controls="mobileMenu" aria-expanded="false">
+                        <svg class="menu-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                            <line x1="3" y1="6" x2="21" y2="6"></line>
+                            <line x1="3" y1="12" x2="21" y2="12"></line>
+                            <line x1="3" y1="18" x2="21" y2="18"></line>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Mobile Menu -->
+            <div class="mobile-menu" id="mobileMenu" aria-hidden="true">
+                <div class="mobile-menu-content">
+                    <!-- Mobile Search -->
+                    <div class="mobile-search">
+                        <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="11" cy="11" r="8"></circle>
+                            <path d="m21 21-4.35-4.35"></path>
+                        </svg>
+                        <input type="search" placeholder="Search products, vendors..." class="search-input">
+                    </div>
+
+                    <!-- Mobile Navigation -->
+                    <nav class="mobile-nav">
+                        <a href="product-browsing.html" class="mobile-nav-link" onclick="closeMobileMenu();">Browse Products</a>
+                        <button class="mobile-nav-link" onclick="scrollToSection('featured-vendors'); closeMobileMenu();">Featured Vendors</button>
+                        <button class="mobile-nav-link" onclick="scrollToSection('categories'); closeMobileMenu();">Categories</button>
+                    </nav>
+
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main>
+        <!-- Hero Section -->
+        <section id="home" class="hero">
+            <div class="container">
+                <div class="hero-content">
+                    <div class="hero-text">
+                        <div class="hero-badge">
+                            🚀 Supporting Local Businesses
+                        </div>
+                        <h1 class="hero-title">
+                            Your Local <span class="hero-gradient">Marketplace</span> Hub
+                        </h1>
+                        <p class="hero-description">
+                            Connect with local vendors, discover unique products, and support your community 
+                            through our trusted e-commerce platform.
+                        </p>
+                        
+                        <!-- CTA Buttons -->
+                        <div class="hero-buttons">
+                            <a href="customer-login.html" class="btn btn-primary btn-lg">Start Shopping</a>
+                            <a href="vendor-register.html" class="btn btn-vendor btn-lg">Become a Vendor</a>
+                        </div>
+
+                        <!-- Stats -->
+                        <div class="hero-stats">
+                            <div class="stat-item">
+                                <div class="stat-icon">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <path d="M16 11V7a4 4 0 0 0-8 0v4"></path>
+                                        <rect x="8" y="11" width="8" height="11" rx="1" ry="1"></rect>
+                                    </svg>
+                                </div>
+                                <div class="stat-content">
+                                    <div class="stat-value">10,000+</div>
+                                    <div class="stat-label">Products</div>
+                                </div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-icon">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                                        <circle cx="9" cy="7" r="4"></circle>
+                                        <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                                        <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                                    </svg>
+                                </div>
+                                <div class="stat-content">
+                                    <div class="stat-value">500+</div>
+                                    <div class="stat-label">Vendors</div>
+                                </div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-icon">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <path d="M9 12l2 2 4-4"></path>
+                                        <path d="M21 12c.552 0 1-.448 1-1V5c0-.552-.448-1-1-1H3c-.552 0-1 .448-1 1v6c0 .552.448 1 1 1h18z"></path>
+                                    </svg>
+                                </div>
+                                <div class="stat-content">
+                                    <div class="stat-value">100%</div>
+                                    <div class="stat-label">Verified Sellers</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Hero Image -->
+                    <div class="hero-image">
+                        <div class="hero-image-container">
+                            <img src="../assets/hero-marketplace.jpg" alt="Local marketplace with vendors and customers" class="hero-img">
+                            <div class="hero-overlay"></div>
+                        </div>
+                        
+                        <!-- Floating Cards -->
+                        <div class="floating-card floating-card-1">
+                            <div class="floating-card-content">
+                                <div class="floating-card-avatar"></div>
+                                <div class="floating-card-text">
+                                    <div class="floating-card-title">Fresh Produce</div>
+                                    <div class="floating-card-subtitle">Local Farm</div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="floating-card floating-card-2">
+                            <div class="floating-card-content">
+                                <div class="floating-card-avatar vendor-avatar"></div>
+                                <div class="floating-card-text">
+                                    <div class="floating-card-title">★ 4.9 Rating</div>
+                                    <div class="floating-card-subtitle">500+ Reviews</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Featured Products Section -->
+        <section id="featured-products" class="featured-products">
+            <div class="container">
+                <div class="section-header">
+                    <h2 class="section-title">Featured Products</h2>
+                    <p class="section-description">
+                        Discover handpicked products from our top-rated local vendors
+                    </p>
+                </div>
+                
+                <div class="products-grid" id="productsGrid">
+                    <!-- Products will be loaded dynamically -->
+                </div>
+                
+                <div class="section-footer">
+                    <a href="product-browsing.html" class="btn btn-outline">View All Products</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Categories Section -->
+        <section id="categories" class="categories">
+            <div class="container">
+                <div class="section-header">
+                    <h2 class="section-title">Shop by Category</h2>
+                    <p class="section-description">
+                        Explore our diverse range of products from local vendors across various categories
+                    </p>
+                </div>
+
+                <div class="categories-grid">
+                    <button class="category-card" data-category="food">
+                        <div class="category-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M3 2v7c0 1.1.9 2 2 2h4v2a1 1 0 0 0 1 1h2a1 1 0 0 0 1-1v-2h4c1.1 0 2-.9 2-2V2"></path>
+                                <path d="M8 22h8"></path>
+                                <path d="M12 11v11"></path>
+                            </svg>
+                        </div>
+                        <div class="category-content">
+                            <h3 class="category-name">Food & Beverages</h3>
+                            
+                            <p class="category-description">Fresh produce, baked goods, beverages</p>
+                        </div>
+                    </button>
+
+                    <button class="category-card" data-category="arts">
+                        <div class="category-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"></path>
+                            </svg>
+                        </div>
+                        <div class="category-content">
+                            <h3 class="category-name">Arts & Crafts</h3>
+                            
+                            <p class="category-description">Handmade items, paintings, pottery</p>
+                        </div>
+                    </button>
+
+                    <button class="category-card" data-category="fashion">
+                        <div class="category-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M20.38 3.46L16 2a4 4 0 0 1-8 0L3.62 3.46a2 2 0 0 0-1.34 2.23l.58 3.47a1 1 0 0 0 .99.84H6v10c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V10h2.15a1 1 0 0 0 .99-.84l.58-3.47a2 2 0 0 0-1.34-2.23z"></path>
+                            </svg>
+                        </div>
+                        <div class="category-content">
+                            <h3 class="category-name">Fashion & Style</h3>
+                            
+                            <p class="category-description">Clothing, accessories, jewelry</p>
+                        </div>
+                    </button>
+
+                    <button class="category-card" data-category="health">
+                        <div class="category-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+                            </svg>
+                        </div>
+                        <div class="category-content">
+                            <h3 class="category-name">Health & Beauty</h3>
+                            
+                            <p class="category-description">Skincare, wellness, natural products</p>
+                        </div>
+                    </button>
+
+                    <button class="category-card" data-category="electronics">
+                        <div class="category-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <polygon points="13,2 3,14 12,14 11,22 21,10 12,10 13,2"></polygon>
+                            </svg>
+                        </div>
+                        <div class="category-content">
+                            <h3 class="category-name">Electronics</h3>
+                            <p class="category-description">Gadgets, tech accessories, devices</p>
+                        </div>
+                    </button>
+
+                    <button class="category-card" data-category="home">
+                        <div class="category-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+                                <polyline points="9,22 9,12 15,12 15,22"></polyline>
+                            </svg>
+                        </div>
+                        <div class="category-content">
+                            <h3 class="category-name">Home & Garden</h3>
+                            
+                            <p class="category-description">Furniture, decor, plants, tools</p>
+                        </div>
+                    </button>
+
+                    <button class="category-card" data-category="services">
+                        <div class="category-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M16 11V7a4 4 0 0 0-8 0v4"></path>
+                                <rect x="8" y="11" width="8" height="11" rx="1" ry="1"></rect>
+                            </svg>
+                        </div>
+                        <div class="category-content">
+                            <h3 class="category-name">Services</h3>
+                            
+                            <p class="category-description">Consulting, repairs, lessons</p>
+                        </div>
+                    </button>
+
+                    <button class="category-card" data-category="gifts">
+                        <div class="category-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"></path>
+                            </svg>
+                        </div>
+                        <div class="category-content">
+                            <h3 class="category-name">Gifts & Events</h3>
+                            
+                            <p class="category-description">Special occasions, personalized items</p>
+                        </div>
+                    </button>
+                </div>
+
+                
+            </div>
+        </section>
+
+        <!-- Featured Vendors Section -->
+        <section id="featured-vendors" class="featured-vendors">
+            <div class="container">
+                <div class="section-header">
+                    <h2 class="section-title">Featured Vendors</h2>
+                    <p class="section-description">
+                        Meet our top-rated local vendors and discover their unique offerings
+                    </p>
+                </div>
+                
+                <div class="vendors-grid" id="vendorsGrid">
+                    <!-- Vendors will be loaded dynamically -->
+                </div>
+                
+                <div class="section-footer">
+                    <a href="vendors.html" class="btn btn-outline">View All Vendors</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-container container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3 class="footer-title">About LocalMart</h3>
+                    <p class="footer-description">
+                        Your friendly neighborhood marketplace, connecting local vendors with customers.
+                    </p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 LocalMart. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Supabase Initialization -->
+    <script type="module">
+        import { createClient } from 'https://esm.sh/@supabase/supabase-js@2.38.4'
+        window.supabaseCreateClient = createClient;
+    </script>
+    <script type="module" src="supabaseClient.js"></script>
+    <script>
+        window.handleCustomerArea = async function() {
+            if (!window.supabase) {
+                console.error('Supabase not initialized');
+                window.location.href = 'customer-login.html';
+                return;
+            }
+
+            try {
+                // Get current session
+                const { data: { session }, error: sessionError } = await window.supabase.auth.getSession();
+                
+                if (sessionError || !session) {
+                    window.location.href = 'customer-login.html';
+                    return;
+                }
+
+                // If we have a session, go directly to dashboard
+                window.location.href = 'customer-dashboard.html';
+                
+            } catch (err) {
+                console.error('Error checking auth:', err);
+                window.location.href = 'customer-login.html';
+            }
+        }
+
+        // Check session on page load
+        document.addEventListener('DOMContentLoaded', async () => {
+            try {
+                if (!window.supabase) {
+                    console.error('Supabase not initialized');
+                    return;
+                }
+
+                const { data: { session }, error: sessionError } = await window.supabase.auth.getSession();
+                if (sessionError) {
+                    console.error('Session error:', sessionError);
+                    return;
+                }
+
+                // Log the session state
+                console.log('Current session:', session);
+
+            } catch (err) {
+                console.error('Error checking session:', err);
+            }
+        });
+    </script>
+    <script src="script.js"></script>
+  </body>
+</html>

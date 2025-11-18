@@ -1,0 +1,1456 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fresh Harvest Market - LocalMart Vendor Store</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="icon" href="assets/favicon.svg">
+    <style>
+        /* Tab Navigation and Content Styles */
+        .tab-content {
+            min-height: 500px;
+            background: var(--color-background-light);
+        }
+
+        .tab-pane {
+            display: none;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .tab-pane.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        /* About Section Styles */
+        .vendor-about {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 2rem;
+            background: var(--color-white);
+            border-radius: 12px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .about-header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .about-header h2 {
+            font-size: 1.75rem;
+            color: var(--color-text-primary);
+            margin-bottom: 1rem;
+        }
+
+        .vendor-stats {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1.5rem;
+            margin: 2rem 0;
+            text-align: center;
+        }
+
+        .stat-item {
+            padding: 1.5rem;
+            background: var(--color-background-light);
+            border-radius: 8px;
+        }
+
+        .stat-value {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: var(--color-primary);
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-label {
+            color: var(--color-text-secondary);
+            font-size: 0.875rem;
+        }
+
+        .vendor-description {
+            font-size: 1.1rem;
+            line-height: 1.6;
+            color: var(--color-text-secondary);
+            margin: 1.5rem 0;
+            text-align: justify;
+        }
+
+        .vendor-highlights {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .highlight-item {
+            padding: 1.5rem;
+            background: var(--color-background-light);
+            border-radius: 8px;
+            border: 1px solid var(--color-border);
+        }
+
+        .highlight-item h3 {
+            font-size: 1.1rem;
+            color: var(--color-text-primary);
+            margin-bottom: 0.75rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .highlight-item h3 svg {
+            width: 20px;
+            height: 20px;
+            color: var(--color-primary);
+        }
+
+        /* Reviews Section Styles */
+        .reviews-section {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .reviews-header {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 2rem;
+            margin-bottom: 2rem;
+            padding: 2rem;
+            background: var(--color-white);
+            border-radius: 12px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .overall-rating {
+            text-align: center;
+            padding: 1rem;
+            border-right: 1px solid var(--color-border);
+        }
+
+        .rating-number {
+            font-size: 3.5rem;
+            font-weight: bold;
+            color: var(--color-text-primary);
+            line-height: 1;
+            margin-bottom: 0.5rem;
+        }
+
+        .rating-stars {
+            color: var(--color-warning);
+            font-size: 1.5rem;
+            margin: 0.5rem 0;
+        }
+
+        .rating-distribution {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .rating-bar {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .rating-bar-label {
+            min-width: 60px;
+            text-align: right;
+        }
+
+        .rating-bar-track {
+            flex-grow: 1;
+            height: 8px;
+            background: var(--color-background-light);
+            border-radius: 4px;
+            overflow: hidden;
+        }
+
+        .rating-bar-fill {
+            height: 100%;
+            background: var(--color-warning);
+        }
+
+        .rating-bar-value {
+            min-width: 40px;
+        }
+
+        .reviews-list {
+            display: grid;
+            gap: 1rem;
+        }
+
+        .review-card {
+            background: var(--color-white);
+            padding: 1.5rem;
+            border-radius: 12px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+        }
+
+        .review-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+
+        .reviewer-info {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .reviewer-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: var(--color-background-light);
+            overflow: hidden;
+        }
+
+        .reviewer-avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .reviewer-name {
+            font-weight: 500;
+            color: var(--color-text-primary);
+        }
+
+        .review-rating {
+            color: var(--color-warning);
+        }
+
+        .review-date {
+            color: var(--color-text-secondary);
+            font-size: 0.875rem;
+        }
+
+        .review-text {
+            line-height: 1.6;
+            color: var(--color-text-secondary);
+        }
+
+        /* Policies Section Styles */
+        .policies-section {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .policies-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .policy-card {
+            background: var(--color-white);
+            padding: 1.5rem;
+            border-radius: 12px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+        }
+
+        .policy-icon {
+            width: 40px;
+            height: 40px;
+            margin-bottom: 1rem;
+            color: var(--color-primary);
+        }
+
+        .policy-title {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 0.75rem;
+            color: var(--color-text-primary);
+        }
+
+        .policy-description {
+            color: var(--color-text-secondary);
+            line-height: 1.6;
+        }
+
+        /* Contact Section Styles */
+        .contact-section {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .contact-card {
+            background: var(--color-white);
+            padding: 1.5rem;
+            border-radius: 12px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        @media (max-width: 768px) {
+            .contact-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .contact-card {
+                cursor: pointer;
+            }
+
+            .contact-info {
+                display: none;
+            }
+
+            .contact-card.active .contact-info {
+                display: block;
+                animation: fadeIn 0.3s ease;
+            }
+
+            .contact-title {
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                margin: 0;
+                padding: 0.5rem 0;
+            }
+
+            .contact-title::after {
+                content: '+';
+                font-size: 1.25rem;
+                color: var(--color-text-secondary);
+            }
+
+            .contact-card.active .contact-title::after {
+                content: '-';
+            }
+        }
+
+        .contact-icon {
+            width: 40px;
+            height: 40px;
+            color: var(--color-primary);
+        }
+
+        .contact-title {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--color-text-primary);
+        }
+
+        .contact-info {
+            color: var(--color-text-secondary);
+            line-height: 1.6;
+        }
+
+        .contact-icon {
+            width: 20px;
+            height: 20px;
+            display: inline-block;
+            vertical-align: middle;
+            margin-right: 8px;
+            opacity: 0.9;
+        }
+
+        /* Responsive Adjustments */
+        @media (max-width: 768px) {
+            .vendor-stats {
+                display: flex;
+                flex-wrap: nowrap;
+                overflow-x: auto;
+                gap: 1rem;
+                padding-bottom: 1rem;
+                -webkit-overflow-scrolling: touch;
+                scrollbar-width: none;
+            }
+
+            .vendor-stats::-webkit-scrollbar {
+                display: none;
+            }
+
+            .stat-item {
+                min-width: 180px;
+                flex-shrink: 0;
+            }
+
+            .reviews-header {
+                grid-template-columns: 1fr;
+            }
+
+            .overall-rating {
+                border-right: none;
+                border-bottom: 1px solid var(--color-border);
+                padding-bottom: 1rem;
+            }
+
+            .rating-distribution {
+                padding-top: 1rem;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .vendor-stats {
+                grid-template-columns: 1fr;
+            }
+
+            .vendor-about,
+            .reviews-section,
+            .policies-section,
+            .contact-section {
+                padding: 1rem;
+            }
+
+            .rating-number {
+                font-size: 2.5rem;
+            }
+        }
+
+        /* Vendor Store Specific Styles */
+        /* Mobile Footer Styles */
+        @media (max-width: 768px) {
+            .footer-main {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .footer-section {
+                position: relative;
+            }
+
+            .footer-section:not(:first-child) {
+                border-top: 1px solid var(--color-border);
+                padding-top: 1rem;
+            }
+
+            .footer-title {
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                cursor: pointer;
+                padding: 0.5rem 0;
+                margin-bottom: 0.5rem;
+            }
+
+            .footer-title::after {
+                content: '+';
+                font-size: 1.25rem;
+                color: var(--color-text-secondary);
+            }
+
+            .footer-section.active .footer-title::after {
+                content: '-';
+            }
+
+            .footer-nav, .contact-info, .support-links {
+                display: none;
+                padding-top: 0.5rem;
+            }
+
+            .footer-section.active .footer-nav,
+            .footer-section.active .contact-info,
+            .footer-section.active .support-links {
+                display: block;
+            }
+
+            .footer-description {
+                font-size: 0.875rem;
+                margin: 0.5rem 0;
+            }
+
+            .social-links {
+                margin: 1rem 0;
+            }
+
+            .footer-bottom-content {
+                flex-direction: column;
+                gap: 1rem;
+                text-align: center;
+            }
+
+            .footer-copyright {
+                flex-direction: column;
+                gap: 0.5rem;
+            }
+
+            .legal-links {
+                justify-content: center;
+            }
+
+            .mobile-legal-links {
+                display: flex;
+                flex-direction: column;
+                gap: 0.5rem;
+                text-align: center;
+                padding: 1rem 0;
+                border-top: 1px solid var(--color-border);
+            }
+        }
+
+        /* Responsive Base Styles */
+        @media (max-width: 1200px) {
+            .container {
+                max-width: 960px;
+            }
+        }
+        
+        @media (max-width: 992px) {
+            .container {
+                max-width: 720px;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .container {
+                max-width: 540px;
+                padding: 0 1rem;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .container {
+                max-width: 100%;
+                padding: 0 1rem;
+            }
+        }
+        .vendor-banner {
+            background: var(--color-white);
+            padding: 2rem 0;
+            border-bottom: 1px solid var(--color-border);
+        }
+
+        .vendor-banner-content {
+            display: flex;
+            align-items: flex-start;
+            gap: 2rem;
+        }
+
+        @media (max-width: 768px) {
+            .vendor-banner-content {
+                flex-direction: column;
+                align-items: center;
+                text-align: center;
+            }
+            
+            .vendor-banner {
+                padding: 1.5rem 0;
+            }
+        }
+
+        .vendor-logo {
+            width: 120px;
+            height: 120px;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            flex-shrink: 0;
+        }
+
+        @media (max-width: 576px) {
+            .vendor-logo {
+                width: 100px;
+                height: 100px;
+            }
+        }
+
+        .vendor-logo img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .vendor-banner-info {
+            flex: 1;
+        }
+
+        .vendor-title {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--color-text-primary);
+            margin-bottom: 0.5rem;
+        }
+
+        .vendor-meta {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+            margin-bottom: 1rem;
+            flex-wrap: wrap;
+        }
+
+        @media (max-width: 768px) {
+            .vendor-meta {
+                justify-content: center;
+                gap: 1rem;
+            }
+        }
+
+        .vendor-rating {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--color-text-secondary);
+        }
+
+        .vendor-rating .stars {
+            color: var(--color-warning);
+        }
+
+        @media (max-width: 576px) {
+            .vendor-rating {
+                font-size: 0.875rem;
+            }
+        }
+
+        .vendor-badges {
+            display: flex;
+            gap: 0.75rem;
+            flex-wrap: wrap;
+        }
+
+        @media (max-width: 768px) {
+            .vendor-badges {
+                justify-content: center;
+            }
+        }
+
+        .vendor-badge {
+            padding: 0.25rem 0.75rem;
+            border-radius: 100px;
+            font-size: 0.875rem;
+            font-weight: 500;
+            background-color: var(--color-primary-light);
+            color: var(--color-primary);
+        }
+
+        .vendor-actions {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .info-bar {
+            background: var(--color-white);
+            border-bottom: 1px solid var(--color-border);
+            padding: 0.5rem 0;
+        }
+
+        .info-nav {
+            display: flex;
+            gap: 0.5rem;
+            padding: 0.5rem 0;
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+            scrollbar-width: none; /* Firefox */
+            -ms-overflow-style: none; /* IE and Edge */
+            align-items: center;
+        }
+
+        .info-nav::-webkit-scrollbar {
+            display: none; /* Chrome, Safari, Opera */
+        }
+
+        @media (max-width: 992px) {
+            .info-nav {
+                gap: 0.375rem;
+            }
+        }
+
+        .info-link {
+            padding: 0.5rem 1rem;
+            color: var(--color-text-secondary);
+            font-weight: 500;
+            text-decoration: none;
+            transition: all 0.2s ease;
+            white-space: nowrap;
+            border-radius: 6px;
+            border: 1px solid transparent;
+            background: transparent;
+            font-size: 0.875rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .info-link:hover {
+            background: var(--color-background-light);
+            color: var(--color-text-primary);
+        }
+
+        @media (max-width: 576px) {
+            .info-link {
+                padding: 0.375rem 0.75rem;
+                font-size: 0.8125rem;
+            }
+        }
+
+        .info-link.active {
+            color: #0066cc;
+            border-color: #0066cc;
+            background: rgba(0, 102, 204, 0.1);
+            position: relative;
+        }
+
+        .info-link:hover {
+            background: rgba(0, 102, 204, 0.05);
+            border-color: #0066cc;
+        }
+
+        .info-link.active::after {
+            display: none; /* Remove the underline indicator */
+        }
+
+        /* Add icons to the tabs */
+        .info-link::before {
+            content: '';
+            width: 14px;
+            height: 14px;
+            display: inline-block;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-size: contain;
+            opacity: 0.7;
+            margin-right: 4px;
+        }
+
+        .info-link.active::before {
+            opacity: 1;
+        }
+
+        .info-link[href="#about"]::before {
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2'%3E%3Ccircle cx='12' cy='12' r='10'/%3E%3Cpath d='M12 16v-4M12 8h.01'/%3E%3C/svg%3E");
+        }
+
+        .info-link[href="#products"]::before {
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2'%3E%3Cpath d='M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z'/%3E%3C/svg%3E");
+        }
+
+        .info-link[href="#reviews"]::before {
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2'%3E%3Cpath d='M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z'/%3E%3C/svg%3E");
+        }
+
+        .info-link[href="#dashboard"]::before {
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2'%3E%3Crect x='3' y='3' width='7' height='7'/%3E%3Crect x='14' y='3' width='7' height='7'/%3E%3Crect x='14' y='14' width='7' height='7'/%3E%3Crect x='3' y='14' width='7' height='7'/%3E%3C/svg%3E");
+        }
+
+        .info-link[href="#orders"]::before {
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2'%3E%3Cpath d='M9 17h6M3 7h18M3 11h18M9 3v4M15 3v4M5 21h14a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2z'/%3E%3C/svg%3E");
+        }
+
+        .info-link[href="#analytics"]::before {
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2'%3E%3Cpath d='M18 20V10M12 20V4M6 20v-6'/%3E%3C/svg%3E");
+        }
+
+        .info-link[href="#settings"]::before {
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2'%3E%3Cpath d='M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z'/%3E%3Cpath d='M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z'/%3E%3C/svg%3E");
+        }
+
+        .info-link[href="#contact"]::before {
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2'%3E%3Cpath d='M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.908.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z'/%3E%3C/svg%3E");
+        }
+
+        .filter-bar {
+            background: var(--color-white);
+            padding: 1rem 0;
+            margin: 1rem 0;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+        }
+
+        .filter-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .filter-groups {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        @media (max-width: 768px) {
+            .filter-content {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .filter-groups {
+                flex-direction: column;
+                gap: 0.75rem;
+            }
+        }
+
+        .filter-select {
+            padding: 0.5rem 1rem;
+            border: 1px solid var(--color-border);
+            border-radius: 4px;
+            font-size: 0.875rem;
+            color: var(--color-text-primary);
+            background-color: var(--color-white);
+            width: 100%;
+            max-width: 200px;
+        }
+
+        @media (max-width: 768px) {
+            .filter-select {
+                max-width: 100%;
+            }
+        }
+
+        .products-section {
+            padding: 2rem 0;
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        @media (max-width: 992px) {
+            .products-grid {
+                grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+                gap: 1.5rem;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .products-grid {
+                grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+                gap: 1rem;
+            }
+        }
+
+        .product-card {
+            background: var(--color-white);
+            border-radius: 12px;
+            overflow: hidden;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        @media (hover: hover) {
+            .product-card:hover {
+                transform: translateY(-5px);
+                box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+            }
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+        }
+
+        .product-image {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+
+        .product-info {
+            padding: 1rem;
+        }
+
+        .product-name {
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            font-size: 1rem;
+            line-height: 1.4;
+        }
+
+        @media (max-width: 576px) {
+            .product-name {
+                font-size: 0.875rem;
+            }
+        }
+
+        .product-price {
+            color: var(--color-primary);
+            font-weight: 600;
+            font-size: 1.125rem;
+        }
+
+        @media (max-width: 576px) {
+            .product-price {
+                font-size: 1rem;
+            }
+        }
+
+        .product-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 0.5rem;
+            font-size: 0.875rem;
+            color: var(--color-text-secondary);
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        @media (max-width: 576px) {
+            .product-meta {
+                font-size: 0.75rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <!-- Logo -->
+                <a href="index.html" class="logo">
+                    <div class="logo-icon">
+                        <svg class="store-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+                            <polyline points="9,22 9,12 15,12 15,22"></polyline>
+                        </svg>
+                    </div>
+                    <span class="logo-text">LocalMart</span>
+                </a>
+
+                <!-- Desktop Navigation -->
+                <nav class="nav-desktop">
+                    <a href="product-browsing.html" class="nav-link">Browse Products</a>
+                    <a href="vendors.html" class="nav-link">Browse Vendors</a>
+                    <a href="index.html#categories" class="nav-link">Categories</a>
+                </nav>
+
+                <!-- Search Bar -->
+                <div class="search-container">
+                    <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="11" cy="11" r="8"></circle>
+                        <path d="m21 21-4.35-4.35"></path>
+                    </svg>
+                    <input type="search" placeholder="Search in Fresh Harvest Market..." class="search-input">
+                </div>
+
+                <!-- Right Side Actions -->
+                <div class="header-actions">
+                    <div class="role-badge">
+                        <svg class="role-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                            <circle cx="12" cy="7" r="4"></circle>
+                        </svg>
+                        <span>Customer</span>
+                    </div>
+                    <a href="customer-login.html" class="dashboard-button btn btn-outline btn-sm">Login</a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main>
+        <!-- Vendor Banner -->
+        <section class="vendor-banner">
+            <div class="container">
+                <div class="vendor-banner-content">
+                    <div class="vendor-logo">
+                        <img src="../assets/vendor1.jpg" alt="Fresh Harvest Market">
+                    </div>
+                    <div class="vendor-banner-info">
+                        <h1 class="vendor-title">Fresh Harvest Market</h1>
+                        <div class="vendor-meta">
+                            <div class="vendor-rating">
+                                <span class="stars">★★★★★</span>
+                                <span>4.9 (128 reviews)</span>
+                            </div>
+                            <div class="vendor-badges">
+                                <span class="vendor-badge">Organic</span>
+                                <span class="vendor-badge">Local Farm</span>
+                                <span class="vendor-badge">Premium Vendor</span>
+                            </div>
+                        </div>
+                        <div class="vendor-actions">
+                            <button class="btn btn-primary">Follow Store</button>
+                            <button class="btn btn-outline">Share</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Info Bar -->
+        <section class="info-bar">
+            <div class="container">
+                <nav class="info-nav">
+                    <a href="#about" class="info-link active">About</a>
+                    <a href="#products" class="info-link">Products</a>
+                    <a href="#reviews" class="info-link">Reviews</a>
+                    <a href="#contact" class="info-link">Contact</a>
+                </nav>
+            </div>
+        </section>
+
+        <!-- Tab Content Sections -->
+        <div class="tab-content container">
+            <!-- About Section -->
+            <section id="about-content" class="tab-pane active">
+                <div class="vendor-about">
+                    <div class="about-header">
+                        <h2>About Fresh Harvest Market</h2>
+                        <p class="subtitle">Your Local Source for Fresh & Organic Produce</p>
+                    </div>
+
+                    <div class="vendor-stats">
+                        <div class="stat-item">
+                            <div class="stat-value">3+</div>
+                            <div class="stat-label">Years of Service</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-value">10k+</div>
+                            <div class="stat-label">Happy Customers</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-value">500+</div>
+                            <div class="stat-label">Products</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-value">98%</div>
+                            <div class="stat-label">Satisfaction Rate</div>
+                        </div>
+                    </div>
+
+                    <p class="vendor-description">
+                        Fresh Harvest Market brings the finest organic produce directly from local farms to your table. 
+                        Established in 2020, we've been committed to supporting sustainable farming practices and delivering 
+                        premium quality fruits, vegetables, and dairy products to our community. Our partnership with local 
+                        farmers ensures that you receive the freshest products while supporting the local economy.
+                    </p>
+                    
+                </div>
+            </section>
+
+            <!-- Products Section -->
+            <section id="products-content" class="tab-pane">
+                <!-- Filter Bar -->
+                <section class="filter-bar">
+                    <div class="container">
+                        <div class="filter-content">
+                    <div class="filter-groups">
+                        <select class="filter-select">
+                            <option value="">All Categories</option>
+                            <option value="vegetables">Vegetables</option>
+                            <option value="fruits">Fruits</option>
+                            <option value="dairy">Dairy</option>
+                            <option value="meat">Meat</option>
+                        </select>
+                        <select class="filter-select">
+                            <option value="popular">Most Popular</option>
+                            <option value="newest">Newest</option>
+                            <option value="price-low">Price: Low to High</option>
+                            <option value="price-high">Price: High to Low</option>
+                        </select>
+                        <select class="filter-select">
+                            <option value="">All Prices</option>
+                            <option value="under-500">Under ₱500</option>
+                            <option value="500-1000">₱500 - ₱1000</option>
+                            <option value="over-1000">Over ₱1000</option>
+                        </select>
+                    </div>
+                    <div class="results-count">
+                        Showing 48 products
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Products Grid -->
+        <div class="products-section">
+            <div class="container">
+                <div class="products-grid">
+                    <!-- Sample Product Card 1 -->
+                    <div class="product-card">
+                        <img src="../assets/product1.jpg" alt="Organic Vegetables Bundle" class="product-image">
+                        <div class="product-info">
+                            <h3 class="product-name">Organic Vegetables Bundle</h3>
+                            <div class="product-price">₱599.00</div>
+                            <div class="product-meta">
+                                <span>In Stock</span>
+                                <span>★ 4.8 (24)</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Sample Product Card 2 -->
+                    <div class="product-card">
+                        <img src="../assets/product2.jpg" alt="Fresh Farm Eggs" class="product-image">
+                        <div class="product-info">
+                            <h3 class="product-name">Fresh Farm Eggs (30 pcs)</h3>
+                            <div class="product-price">₱280.00</div>
+                            <div class="product-meta">
+                                <span>In Stock</span>
+                                <span>★ 4.9 (56)</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Add more product cards here -->
+                </div>
+            </div>
+        </div>
+            </section>
+
+            <!-- Reviews Section -->
+            <section id="reviews-content" class="tab-pane">
+                <div class="reviews-section">
+                    <div class="reviews-header">
+                        <div class="overall-rating">
+                            <div class="rating-number">4.9</div>
+                            <div class="rating-stars">★★★★★</div>
+                            <div class="review-count">Based on 128 reviews</div>
+                        </div>
+                        <div class="rating-distribution">
+                            <div class="rating-bar">
+                                <span class="rating-bar-label">5 stars</span>
+                                <div class="rating-bar-track">
+                                    <div class="rating-bar-fill" style="width: 80%"></div>
+                                </div>
+                                <span class="rating-bar-value">102</span>
+                            </div>
+                            <div class="rating-bar">
+                                <span class="rating-bar-label">4 stars</span>
+                                <div class="rating-bar-track">
+                                    <div class="rating-bar-fill" style="width: 15%"></div>
+                                </div>
+                                <span class="rating-bar-value">19</span>
+                            </div>
+                            <div class="rating-bar">
+                                <span class="rating-bar-label">3 stars</span>
+                                <div class="rating-bar-track">
+                                    <div class="rating-bar-fill" style="width: 4%"></div>
+                                </div>
+                                <span class="rating-bar-value">5</span>
+                            </div>
+                            <div class="rating-bar">
+                                <span class="rating-bar-label">2 stars</span>
+                                <div class="rating-bar-track">
+                                    <div class="rating-bar-fill" style="width: 1%"></div>
+                                </div>
+                                <span class="rating-bar-value">1</span>
+                            </div>
+                            <div class="rating-bar">
+                                <span class="rating-bar-label">1 star</span>
+                                <div class="rating-bar-track">
+                                    <div class="rating-bar-fill" style="width: 0%"></div>
+                                </div>
+                                <span class="rating-bar-value">0</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="reviews-list">
+                        <div class="review-card">
+                            <div class="review-header">
+                                <div class="reviewer-info">
+                                    <div class="reviewer-avatar">
+                                        <img src="../assets/customer1.jpg" alt="Maria S.">
+                                    </div>
+                                    <div>
+                                        <div class="reviewer-name">Maria S.</div>
+                                        <div class="review-rating">★★★★★</div>
+                                    </div>
+                                </div>
+                                <span class="review-date">November 2, 2025</span>
+                            </div>
+                            <p class="review-text">
+                                The quality of fresh produce from Fresh Harvest Market is exceptional! 
+                                I especially love their organic vegetables and fruits. Everything arrives 
+                                fresh and well-packaged. Their delivery service is prompt and reliable too.
+                            </p>
+                        </div>
+
+                        <div class="review-card">
+                            <div class="review-header">
+                                <div class="reviewer-info">
+                                    <div class="reviewer-avatar">
+                                        <img src="../assets/customer2.jpg" alt="John D.">
+                                    </div>
+                                    <div>
+                                        <div class="reviewer-name">John D.</div>
+                                        <div class="review-rating">★★★★★</div>
+                                    </div>
+                                </div>
+                                <span class="review-date">October 28, 2025</span>
+                            </div>
+                            <p class="review-text">
+                                Been a regular customer for over a year now. The consistency in quality 
+                                and service is remarkable. Their seasonal fruit boxes are always a treat, 
+                                and the prices are reasonable for the quality you get.
+                            </p>
+                        </div>
+
+                        <div class="review-card">
+                            <div class="review-header">
+                                <div class="reviewer-info">
+                                    <div class="reviewer-avatar">
+                                        <img src="../assets/customer3.jpg" alt="Sarah L.">
+                                    </div>
+                                    <div>
+                                        <div class="reviewer-name">Sarah L.</div>
+                                        <div class="review-rating">★★★★☆</div>
+                                    </div>
+                                </div>
+                                <span class="review-date">October 25, 2025</span>
+                            </div>
+                            <p class="review-text">
+                                Great selection of organic products. The dairy items are particularly good. 
+                                Only giving 4 stars because sometimes popular items go out of stock quickly, 
+                                but overall very satisfied with their service.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Contact Section -->
+            <section id="contact-content" class="tab-pane">
+                <div class="contact-section">
+                    <h2>Contact Information</h2>
+                    <div class="contact-grid">
+                        <div class="contact-card">
+                            <svg class="contact-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <circle cx="12" cy="12" r="10"></circle>
+                                <path d="M12 6v6l4 2"></path>
+                            </svg>
+                            <h3 class="contact-title">Business Hours</h3>
+                            <div class="contact-info">
+                                <p><strong>Monday - Friday:</strong><br>8:00 AM - 6:00 PM</p>
+                                <p><strong>Saturday:</strong><br>8:00 AM - 4:00 PM</p>
+                                <p><strong>Sunday:</strong><br>9:00 AM - 2:00 PM</p>
+                                <p><em>* Holiday hours may vary</em></p>
+                            </div>
+                        </div>
+
+                        <div class="contact-card">
+                            <svg class="contact-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.908.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"></path>
+                            </svg>
+                            <h3 class="contact-title">Get in Touch</h3>
+                            <div class="contact-info">
+                                <p><strong>Order Support:</strong><br>+63 998 765 4321</p>
+                                <p><strong>Email:</strong><br>support@freshharvest.com</p>
+                                <p><strong>WhatsApp:</strong><br>+63 912 345 6789</p>
+                            </div>
+                        </div>
+
+                        <div class="contact-card">
+                            <svg class="contact-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                                <circle cx="12" cy="10" r="3"></circle>
+                            </svg>
+                            <h3 class="contact-title">Store Location</h3>
+                            <div class="contact-info">
+                                <p><strong>Main Branch:</strong><br>
+                                123 Market Street, Bayanan<br>
+                                Muntinlupa City, 1780<br>
+                                Metro Manila, Philippines</p>
+                                <p><strong>Landmark:</strong><br>
+                                Near Bayanan Public Market</p>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-main">
+                <div class="footer-section">
+                    <div class="footer-logo">
+                        <div class="logo-icon">
+                            <svg class="store-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+                                <polyline points="9,22 9,12 15,12 15,22"></polyline>
+                            </svg>
+                        </div>
+                        <span class="logo-text">LocalMart</span>
+                    </div>
+                    <p class="footer-description">
+                        Connecting communities through local commerce. Supporting small businesses 
+                        and bringing the best local products to your doorstep.
+                    </p>
+                </div>
+                <div class="footer-section">
+                    <h3 class="footer-title">Quick Links</h3>
+                    <nav class="footer-nav">
+                        <a href="index.html" class="footer-link">Home</a>
+                        <a href="product-browsing.html" class="footer-link">Browse Products</a>
+                        <a href="index.html#featured-vendors" class="footer-link">Featured Vendors</a>
+                        <a href="index.html#categories" class="footer-link">Categories</a>
+                    </nav>
+                </div>
+                
+                <div class="footer-section">
+                    <h3 class="footer-title">For Vendors</h3>
+                    <nav class="footer-nav">
+                        <a href="vendor-login.html" class="footer-link vendor-link">Vendor Login</a>
+                        <a href="vendor-register.html" class="footer-link vendor-link">Become a Vendor</a>
+                        <a href="vendors.html" class="footer-link vendor-link">Featured Vendors</a>
+                    </nav>
+                </div>
+                <div class="footer-section">
+                    <h3 class="footer-title">Contact & Support</h3>
+                    <div class="contact-info">
+                        <div class="contact-item">
+                            <svg class="contact-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                                <polyline points="22,6 12,13 2,6"></polyline>
+                            </svg>
+                            <span>email@localmart.com</span>
+                        </div>
+                        <div class="contact-item">
+                            <svg class="contact-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+                            </svg>
+                            <span>+631234567890</span>
+                        </div>
+                        <div class="contact-item">
+                            <svg class="contact-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                                <circle cx="12" cy="10" r="3"></circle>
+                            </svg>
+                            <span>Bayanan, Muntinlupa</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <div class="footer-bottom-content">
+                    <div class="footer-copyright">
+                        <span>© 2024 LocalMart. All rights reserved.</span>
+                    </div>
+                    <div class="footer-heart">
+                        <span>Made with</span>
+                        <svg class="heart-icon" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+                        </svg>
+                        <span>for local communities</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../script.js"></script>
+    <script>
+        // Initialize contact card toggling
+        function initializeContactCards() {
+            if (window.innerWidth <= 768) {
+                const contactCards = document.querySelectorAll('.contact-card');
+                contactCards.forEach(card => {
+                    const title = card.querySelector('.contact-title');
+                    if (title) {
+                        title.addEventListener('click', () => {
+                            // Close other cards
+                            contactCards.forEach(otherCard => {
+                                if (otherCard !== card && otherCard.classList.contains('active')) {
+                                    otherCard.classList.remove('active');
+                                }
+                            });
+                            // Toggle current card
+                            card.classList.toggle('active');
+                        });
+                    }
+                });
+            }
+        }
+
+        // Tab Navigation
+        document.addEventListener('DOMContentLoaded', function() {
+            initializeContactCards();
+            const infoLinks = document.querySelectorAll('.info-link');
+            const tabPanes = document.querySelectorAll('.tab-pane');
+
+            infoLinks.forEach(link => {
+                link.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    const targetId = link.getAttribute('href').substring(1) + '-content';
+                    
+                    // Remove active class from all links and panes
+                    infoLinks.forEach(l => l.classList.remove('active'));
+                    tabPanes.forEach(p => p.classList.remove('active'));
+                    
+                    // Add active class to clicked link and corresponding pane
+                    link.classList.add('active');
+                    document.getElementById(targetId)?.classList.add('active');
+                });
+            });
+        });
+
+        // Mobile footer accordion functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            if (window.innerWidth <= 768) {
+                const footerSections = document.querySelectorAll('.footer-section:not(:first-child)');
+                
+                footerSections.forEach(section => {
+                    const title = section.querySelector('.footer-title');
+                    if (title) {
+                        title.addEventListener('click', () => {
+                            // Close other sections
+                            footerSections.forEach(otherSection => {
+                                if (otherSection !== section && otherSection.classList.contains('active')) {
+                                    otherSection.classList.remove('active');
+                                }
+                            });
+                            // Toggle current section
+                            section.classList.toggle('active');
+                        });
+                    }
+                });
+            }
+        });
+
+        // Handle resize events
+        window.addEventListener('resize', function() {
+            const footerSections = document.querySelectorAll('.footer-section');
+            if (window.innerWidth > 768) {
+                // Reset footer sections
+                footerSections.forEach(section => {
+                    section.classList.remove('active');
+                    const nav = section.querySelector('.footer-nav, .contact-info, .support-links');
+                    if (nav) {
+                        nav.style.display = '';
+                    }
+                });
+
+                // Reset contact cards
+                const contactCards = document.querySelectorAll('.contact-card');
+                contactCards.forEach(card => {
+                    card.classList.remove('active');
+                    const info = card.querySelector('.contact-info');
+                    if (info) {
+                        info.style.display = '';
+                    }
+                });
+            } else {
+                initializeContactCards();
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vendor Register - LocalMart</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="styles/auth.css">
+    <link rel="icon" href="assets/favicon.svg">
+</head>
+<body class="auth-page">
+    <!-- Header -->
+    <div class="auth-header">
+        <div class="container">
+            <div class="auth-header-content">
+                <a href="index.html" class="back-link">
+                    <svg class="back-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M19 12H5"></path>
+                        <path d="M12 19l-7-7 7-7"></path>
+                    </svg>
+                    <span>Back to Home</span>
+                </a>
+                
+                <div class="auth-logo">
+                    <div class="logo-icon">
+                        <svg class="store-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+                            <polyline points="9,22 9,12 15,12 15,22"></polyline>
+                        </svg>
+                    </div>
+                    <span class="logo-text">LocalMart</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="auth-main">
+        <div class="container">
+            <div class="auth-container auth-container-extra-wide">
+                <!-- Page Header -->
+                <div class="auth-page-header">
+                    <div class="auth-icon-container">
+                        <div class="auth-icon vendor-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M3 21h18"></path>
+                                <path d="M5 21V7l8-4v18"></path>
+                                <path d="M19 21V11l-6-4"></path>
+                            </svg>
+                        </div>
+                    </div>
+                    <h1 class="auth-title">Become a Vendor</h1>
+                    <p class="auth-subtitle">
+                        Join our marketplace and start selling your products to local customers
+                    </p>
+                </div>
+
+                <!-- Registration Form -->
+                <div class="auth-card">
+                    <div class="auth-card-header">
+                        <h2 class="auth-card-title">Vendor Application</h2>
+                        <p class="auth-card-description">
+                            Fill in your business details to start selling on LocalMart
+                        </p>
+                    </div>
+
+                    <div class="auth-card-content">
+                        <form class="auth-form" id="vendorRegisterForm">
+                            <!-- Business Information Section -->
+                            <div class="form-section">
+                                <h3 class="form-section-title">Business Information</h3>
+                                
+                                <!-- Business Name -->
+                                <div class="form-group">
+                                    <label for="businessName" class="form-label">Business Name</label>
+                                    <div class="input-container">
+                                        <svg class="input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                            <path d="M3 21h18"></path>
+                                            <path d="M5 21V7l8-4v18"></path>
+                                            <path d="M19 21V11l-6-4"></path>
+                                        </svg>
+                                        <input
+                                            type="text"
+                                            id="businessName"
+                                            name="businessName"
+                                            placeholder="Enter your business name"
+                                            class="form-input"
+                                            required
+                                        />
+                                    </div>
+                                </div>
+
+                                <!-- Owner Name -->
+                                <div class="form-group">
+                                    <label for="ownerName" class="form-label">Owner/Manager Name</label>
+                                    <input
+                                        type="text"
+                                        id="ownerName"
+                                        name="ownerName"
+                                        placeholder="Enter owner/manager name"
+                                        class="form-input"
+                                        required
+                                    />
+                                </div>
+
+                                <!-- Business Email -->
+                                <div class="form-group">
+                                    <label for="businessEmail" class="form-label">Business Email</label>
+                                    <div class="input-container">
+                                        <svg class="input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                            <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                                            <polyline points="22,6 12,13 2,6"></polyline>
+                                        </svg>
+                                        <input
+                                            type="email"
+                                            id="businessEmail"
+                                            name="businessEmail"
+                                            placeholder="Enter business email"
+                                            class="form-input"
+                                            required
+                                        />
+                                    </div>
+                                </div>
+
+                                <!-- Business Phone -->
+                                <div class="form-group">
+                                    <label for="businessPhone" class="form-label">Business Phone</label>
+                                    <div class="input-container">
+                                        <svg class="input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+                                        </svg>
+                                        <input
+                                            type="tel"
+                                            id="businessPhone"
+                                            name="businessPhone"
+                                            placeholder="Enter business phone number"
+                                            class="form-input"
+                                            required
+                                        />
+                                    </div>
+                                </div>
+
+                                <!-- Business Address -->
+                                <div class="form-group">
+                                    <label for="businessAddress" class="form-label">Business Address</label>
+                                    <div class="input-container">
+                                        <svg class="input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                            <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                                            <circle cx="12" cy="10" r="3"></circle>
+                                        </svg>
+                                        <input
+                                            type="text"
+                                            id="businessAddress"
+                                            name="businessAddress"
+                                            placeholder="Enter business address"
+                                            class="form-input"
+                                            required
+                                        />
+                                    </div>
+                                </div>
+
+                                <!-- Business Website -->
+                                <div class="form-group">
+                                    <label for="businessWebsite" class="form-label">Business Website (Optional)</label>
+                                    <div class="input-container">
+                                        <svg class="input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                            <circle cx="12" cy="12" r="10"></circle>
+                                            <line x1="2" y1="12" x2="22" y2="12"></line>
+                                            <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+                                        </svg>
+                                        <input
+                                            type="url"
+                                            id="businessWebsite"
+                                            name="businessWebsite"
+                                            placeholder="https://yourwebsite.com"
+                                            class="form-input"
+                                        />
+                                    </div>
+                                </div>
+
+                                <!-- Business Type -->
+                                <div class="form-group">
+                                    <label for="businessType" class="form-label">Business Type</label>
+                                    <select id="businessType" name="businessType" class="form-select" required>
+                                        <option value="">Select business type</option>
+                                        <option value="retail">Retail Store</option>
+                                        <option value="restaurant">Restaurant/Food Service</option>
+                                        <option value="manufacturing">Manufacturing</option>
+                                        <option value="service">Service Provider</option>
+                                        <option value="artisan">Artisan/Craft</option>
+                                        <option value="agriculture">Agriculture/Farming</option>
+                                        <option value="other">Other</option>
+                                    </select>
+                                </div>
+
+                                <!-- Business Description -->
+                                <div class="form-group">
+                                    <label for="businessDescription" class="form-label">Business Description</label>
+                                    <textarea
+                                        id="businessDescription"
+                                        name="businessDescription"
+                                        placeholder="Describe your business, products, and services"
+                                        class="form-textarea"
+                                        rows="4"
+                                        required
+                                    ></textarea>
+                                </div>
+                            </div>
+
+                            <!-- Account Information Section -->
+                            <div class="form-section">
+                                <h3 class="form-section-title">Account Information</h3>
+                                
+                                <!-- Password Fields -->
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label for="password" class="form-label">Password</label>
+                                        <div class="input-container">
+                                            <svg class="input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                                <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                                                <circle cx="12" cy="16" r="1"></circle>
+                                                <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                                            </svg>
+                                            <input
+                                                type="password"
+                                                id="password"
+                                                name="password"
+                                                placeholder="Create password"
+                                                class="form-input"
+                                                required
+                                            />
+                                            <button
+                                                type="button"
+                                                class="password-toggle"
+                                                onclick="togglePassword('password')"
+                                            >
+                                                <svg class="eye-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                                    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                                                    <circle cx="12" cy="12" r="3"></circle>
+                                                </svg>
+                                            </button>
+                                        </div>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="confirmPassword" class="form-label">Confirm Password</label>
+                                        <div class="input-container">
+                                            <svg class="input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                                <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                                                <circle cx="12" cy="16" r="1"></circle>
+                                                <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                                            </svg>
+                                            <input
+                                                type="password"
+                                                id="confirmPassword"
+                                                name="confirmPassword"
+                                                placeholder="Confirm password"
+                                                class="form-input"
+                                                required
+                                            />
+                                            <button
+                                                type="button"
+                                                class="password-toggle"
+                                                onclick="togglePassword('confirmPassword')"
+                                            >
+                                                <svg class="eye-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                                    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                                                    <circle cx="12" cy="12" r="3"></circle>
+                                                </svg>
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Terms and Agreements -->
+                            <div class="form-checkboxes">
+                                <div class="checkbox-container">
+                                    <input
+                                        type="checkbox"
+                                        id="agreeToTerms"
+                                        name="agreeToTerms"
+                                        class="form-checkbox"
+                                        required
+                                    />
+                                    <label for="agreeToTerms" class="checkbox-label">
+                                        I agree to the 
+                                        <a href="#" class="terms-link" onclick="showTermsPopup(event)">Terms of Service</a> 
+                                        and 
+                                        <a href="#" class="terms-link" onclick="showPrivacyPopup(event)">Privacy Policy</a>
+                                    </label>
+                                </div>
+                                <div class="checkbox-container">
+                                    <input
+                                        type="checkbox"
+                                        id="agreeToVendorTerms"
+                                        name="agreeToVendorTerms"
+                                        class="form-checkbox"
+                                        required
+                                    />
+                                    <label for="agreeToVendorTerms" class="checkbox-label">
+                                        I agree to the 
+                                        <a href="#" class="terms-link vendor-link" onclick="showTermsPopup(event)">Vendor Agreement</a> 
+                                        and understand the commission structure
+                                    </label>
+                                </div>
+                            </div>
+
+                            <!-- Submit Button -->
+                            <button type="submit" class="btn btn-vendor btn-full">
+                                Submit Application
+                            </button>
+                        </form>
+
+                        <!-- Divider -->
+                        <div class="auth-divider">
+                            <span>OR</span>
+                        </div>
+
+                        <!-- Social Registration -->
+                        <div class="social-login">
+                            <button class="btn btn-outline btn-social" onclick="registerWithGoogle()">
+                                <div class="google-icon"></div>
+                                Sign up with Google
+                            </button>
+                        </div>
+
+                        <!-- Sign In Link -->
+                        <div class="auth-switch">
+                            <p>
+                                Already have a vendor account? 
+                                <a href="vendor-login.html" class="switch-link vendor-link">Sign in here</a>
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Customer Link -->
+                <div class="auth-footer-link">
+                    <p>
+                        Looking to shop? 
+                        <a href="customer-login.html" class="switch-link">Sign in as a customer</a>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Terms of Service Popup -->
+    <div id="termsPopup" class="popup-overlay">
+        <div class="popup-container terms-popup-container">
+            <div class="popup-header">
+                <h3 class="popup-title">Terms of Service</h3>
+                <button class="close-popup" onclick="hideTermsPopup()">
+                    <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="18" y1="6" x2="6" y2="18"></line>
+                        <line x1="6" y1="6" x2="18" y2="18"></line>
+                    </svg>
+                </button>
+            </div>
+            <div class="popup-content terms-popup-content"></div>
+        </div>
+    </div>
+
+    <!-- Privacy Policy Popup -->
+    <div id="privacyPopup" class="popup-overlay">
+        <div class="popup-container terms-popup-container">
+            <div class="popup-header">
+                <h3 class="popup-title">Privacy Policy</h3>
+                <button class="close-popup" onclick="hidePrivacyPopup()">
+                    <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="18" y1="6" x2="6" y2="18"></line>
+                        <line x1="6" y1="6" x2="18" y2="18"></line>
+                    </svg>
+                </button>
+            </div>
+            <div class="popup-content terms-popup-content"></div>
+        </div>
+    </div>
+    <script type="module">
+        import { createClient } from 'https://esm.sh/@supabase/supabase-js@2.38.4'
+        window.supabaseCreateClient = createClient;
+    </script>
+    <script type="module" src="supabaseClient.js"></script>
+    <script src="auth-script.js"></script>
+    <script>
+        // Function to show/hide password
+        window.togglePassword = function(inputId) {
+            const input = document.getElementById(inputId);
+            const type = input.type === 'password' ? 'text' : 'password';
+            input.type = type;
+        }
+    </script>
+    <script type="module">
+        document.getElementById('vendorRegisterForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+
+            const businessEmail = document.getElementById('businessEmail').value;
+            const password = document.getElementById('password').value;
+            const confirmPassword = document.getElementById('confirmPassword').value;
+            const businessName = document.getElementById('businessName').value;
+            const ownerName = document.getElementById('ownerName').value;
+            const businessPhone = document.getElementById('businessPhone').value;
+            const businessAddress = document.getElementById('businessAddress').value;
+            const businessWebsite = document.getElementById('businessWebsite').value;
+            const businessType = document.getElementById('businessType').value;
+            const businessDescription = document.getElementById('businessDescription').value;
+
+            // Validate passwords match
+            if (password !== confirmPassword) {
+                alert("Passwords don't match!");
+                return;
+            }
+
+            try {
+                console.log('Starting registration process...');
+                
+                // Sign up the user
+                const { data: authData, error: authError } = await supabase.auth.signUp({
+                    email: businessEmail,
+                    password: password,
+                    options: {
+                        data: {
+                            business_name: businessName,
+                            owner_name: ownerName,
+                            business_phone: businessPhone,
+                            business_address: businessAddress,
+                            business_website: businessWebsite,
+                            business_type: businessType,
+                            business_description: businessDescription,
+                            role: 'vendor'
+                        }
+                    }
+                });
+
+                if (authError) {
+                    console.error('Auth Error:', authError);
+                    throw authError;
+                }
+
+                console.log('Auth successful, user data:', authData);
+
+                if (!authData.user || !authData.user.id) {
+                    throw new Error('No user ID received from authentication');
+                }
+
+                // Insert vendor details into vendors table
+                const { data: vendorData, error: vendorError } = await supabase
+                    .from('vendors')
+                    .insert([
+                        {
+                            user_id: authData.user.id,
+                            business_name: businessName,
+                            owner_name: ownerName,
+                            business_email: businessEmail,
+                            business_phone: businessPhone,
+                            business_address: businessAddress,
+                            business_website: businessWebsite || null, // Handle optional field
+                            business_type: businessType,
+                            business_description: businessDescription,
+                            status: 'pending'
+                        }
+                    ])
+                    .select(); // Add this to return the inserted data
+
+                if (vendorError) {
+                    console.error('Vendor Error:', vendorError);
+                    throw vendorError;
+                }
+
+                console.log('Vendor data inserted:', vendorData);
+
+                alert('Registration successful! Please check your email for verification.');
+                
+                // Store temporary data for after email verification
+                localStorage.setItem('pendingVendorId', authData.user.id);
+                
+                window.location.href = 'vendor-login.html';
+
+            } catch (error) {
+                console.error('Registration Error:', error);
+                alert('Error: ' + (error.message || 'An unexpected error occurred'));
+            }
+        });
+
+        // Add form validation before submission
+        document.getElementById('vendorRegisterForm').addEventListener('input', function(e) {
+            const input = e.target;
+            if (input.type === 'password') {
+                // Password validation
+                const isValid = input.value.length >= 6;
+                input.setCustomValidity(isValid ? '' : 'Password must be at least 6 characters long');
+            }
+        });
+
+        // Log when form is submitted
+        document.getElementById('vendorRegisterForm').addEventListener('submit', function(e) {
+            console.log('Form submission started');
+            // Log all form data (except passwords)
+            const formData = new FormData(e.target);
+            const data = {};
+            for (let [key, value] of formData.entries()) {
+                if (!key.toLowerCase().includes('password')) {
+                    data[key] = value;
+                }
+            }
+            console.log('Form data:', data);
+        });
+
+        // Google Sign Up
+        async function registerWithGoogle() {
+            try {
+                const { data, error } = await supabase.auth.signInWithOAuth({
+                    provider: 'google',
+                    options: {
+                        redirectTo: window.location.origin + '/vendor-dashboard.html'
+                    }
+                });
+
+                if (error) {
+                    throw error;
+                }
+
+            } catch (error) {
+                alert('Error with Google sign up: ' + error.message);
+            }
+        }
+
+        // Toggle password visibility
+        function togglePassword(inputId) {
+            const input = document.getElementById(inputId);
+            const type = input.type === 'password' ? 'text' : 'password';
+            input.type = type;
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,138 @@
+/* Password Recovery Popup Styles */
+.popup-overlay {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.5);
+    z-index: 1000;
+    backdrop-filter: blur(4px);
+}
+
+.popup-container {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: var(--background);
+    padding: 2rem;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-lg);
+    width: 90%;
+    max-width: 400px;
+    z-index: 1001;
+}
+
+.popup-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.5rem;
+}
+
+.popup-title {
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: var(--foreground);
+}
+
+.close-popup {
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 0.5rem;
+    color: var(--muted-foreground);
+    transition: color 0.2s;
+}
+
+.close-popup:hover {
+    color: var(--foreground);
+}
+
+.popup-content {
+    margin-bottom: 1.5rem;
+}
+
+.popup-message {
+    color: var(--muted-foreground);
+    margin-bottom: 1rem;
+}
+
+/* Terms Checkbox Styles */
+.terms-checkbox {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.5rem;
+    margin: 1rem 0;
+}
+
+.terms-checkbox input[type="checkbox"] {
+    margin-top: 0.25rem;
+}
+
+.terms-label {
+    font-size: 0.875rem;
+    color: var(--muted-foreground);
+}
+
+.terms-label a {
+    color: var(--primary);
+    text-decoration: none;
+}
+
+.terms-label a:hover {
+    text-decoration: underline;
+    cursor: pointer;
+}
+
+/* Terms link styles for checkbox labels */
+.checkbox-label .terms-link {
+    color: var(--primary);
+    text-decoration: none;
+}
+
+.checkbox-label .terms-link:hover {
+    text-decoration: underline;
+    cursor: pointer;
+}
+
+/* Terms and Privacy Policy Popup Styles */
+.terms-popup-container {
+    max-width: 600px;
+    max-height: 80vh;
+    overflow-y: auto;
+}
+
+.terms-popup-content {
+    line-height: 1.6;
+    color: var(--foreground);
+}
+
+.terms-popup-content h4 {
+    font-size: 1.1rem;
+    font-weight: 600;
+    margin-top: 1.5rem;
+    margin-bottom: 0.75rem;
+    color: var(--foreground);
+}
+
+.terms-popup-content h4:first-child {
+    margin-top: 0;
+}
+
+.terms-popup-content p {
+    margin-bottom: 1rem;
+    color: var(--muted-foreground);
+}
+
+.terms-popup-content ul {
+    margin-left: 1.5rem;
+    margin-bottom: 1rem;
+    color: var(--muted-foreground);
+}
+
+.terms-popup-content li {
+    margin-bottom: 0.5rem;
+}

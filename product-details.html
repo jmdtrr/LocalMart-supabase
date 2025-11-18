@@ -1,0 +1,723 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Product Details - LocalMart</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="styles/product-mobile.css">
+    <link rel="icon" href="assets/favicon.svg">
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        /* Container */
+        .container {
+            width: 100%;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 1rem;
+        }
+
+        /* Role Icon */
+        .role-icon {
+            height: 1.25rem;
+            width: 1.25rem;
+            color: var(--muted-foreground);
+        }
+
+        @media (min-width: 768px) {
+            .role-badge {
+                display: flex;
+                padding: 0.25rem 0.75rem;
+                background-color: var(--secondary);
+                border-radius: var(--radius);
+                font-size: 0.875rem;
+                color: var(--muted-foreground);
+                font-weight: 500;
+            }
+        }
+
+        /* Active Link */
+        .nav-link.active {
+            color: var(--primary);
+            font-weight: 600;
+        }
+
+        /* Breadcrumb Navigation */
+        .breadcrumb-nav {
+            background-color: var(--background);
+            border-bottom: 1px solid var(--border);
+            padding: 0.75rem 0;
+        }
+
+        .breadcrumb-list {
+            list-style: none;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin: 0;
+            padding: 0;
+            flex-wrap: wrap;
+        }
+
+        .breadcrumb-item {
+            display: flex;
+            align-items: center;
+            font-size: 0.875rem;
+        }
+
+        .breadcrumb-link {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--muted-foreground);
+            text-decoration: none;
+            transition: color 0.2s ease;
+        }
+
+        .breadcrumb-link:hover {
+            color: var(--foreground);
+        }
+
+        .breadcrumb-icon {
+            width: 1rem;
+            height: 1rem;
+        }
+
+        .breadcrumb-separator {
+            display: flex;
+            align-items: center;
+            color: var(--muted-foreground);
+        }
+
+        .breadcrumb-separator-icon {
+            width: 1rem;
+            height: 1rem;
+        }
+
+        .breadcrumb-current {
+            color: var(--foreground);
+            font-weight: 500;
+        }
+
+        .breadcrumb {
+            padding: 1rem 2rem;
+            background-color: var(--secondary);
+            margin-bottom: 2rem;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .breadcrumb a {
+            color: var(--muted-foreground);
+            text-decoration: none;
+            transition: color 0.2s ease;
+        }
+
+        .breadcrumb a:hover {
+            color: var(--foreground);
+        }
+
+        .breadcrumb span {
+            color: var(--muted-foreground);
+            margin: 0 0.5rem;
+        }
+
+        .product-container {
+            max-width: 1200px;
+            width: 100%;
+            margin: 0 auto;
+            padding: 1rem;
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1.5rem;
+            background-color: var(--background);
+            box-sizing: border-box;
+        }
+
+        @media (min-width: 768px) {
+            .product-container {
+                grid-template-columns: 1fr 1fr;
+                gap: 3rem;
+                padding: 2rem;
+            }
+        }
+
+        .product-images {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .main-image {
+            width: 100%;
+            aspect-ratio: 1;
+            background-color: var(--secondary);
+            border-radius: var(--radius);
+            border: 1px solid var(--border);
+            box-shadow: var(--shadow-sm);
+            transition: all 0.3s ease;
+            background-size: cover;
+            background-position: center;
+        }
+
+        .thumbnail-container {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 0.75rem;
+        }
+
+        .thumbnail {
+            aspect-ratio: 1;
+            background-color: var(--secondary);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            background-size: cover;
+            background-position: center;
+        }
+
+        .thumbnail:hover {
+            transform: scale(1.05);
+            box-shadow: var(--shadow-md);
+        }
+
+        .thumbnail.active {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 2px var(--primary);
+        }
+
+        .product-details {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+            padding: 1rem;
+        }
+
+        .product-title {
+            font-size: 2rem;
+            color: var(--foreground);
+            margin: 0;
+            font-weight: 600;
+        }
+
+        .product-price {
+            font-size: 1.75rem;
+            color: var(--primary);
+            font-weight: bold;
+        }
+
+        .rating {
+            color: #f59e0b;
+            font-size: 1.2rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .rating span {
+            color: var(--muted-foreground);
+            font-size: 0.9rem;
+        }
+
+        .quantity-selector {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin: 1.5rem 0;
+            background-color: var(--secondary);
+            padding: 0.5rem;
+            border-radius: var(--radius);
+            width: fit-content;
+        }
+
+        .quantity-selector button {
+            padding: 0.5rem 1rem;
+            border: none;
+            background-color: var(--background);
+            color: var(--foreground);
+            cursor: pointer;
+            border-radius: var(--radius);
+            border: 1px solid var(--border);
+            transition: all 0.2s ease;
+        }
+
+        .quantity-selector button:hover {
+            background-color: var(--primary);
+            color: var(--primary-foreground);
+            border-color: var(--primary);
+        }
+
+        .quantity-selector input {
+            width: 60px;
+            text-align: center;
+            padding: 0.5rem;
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            background-color: var(--background);
+            color: var(--foreground);
+            font-weight: 500;
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+
+        .action-buttons button {
+            flex: 1;
+            padding: 1rem 1.5rem;
+            border: none;
+            border-radius: var(--radius);
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            font-size: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+        }
+
+        .add-to-cart {
+            background-color: var(--primary);
+            color: var(--primary-foreground);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .buy-now {
+            background-color: var(--destructive);
+            color: var(--destructive-foreground);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .add-to-cart:hover, .buy-now:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .product-tabs {
+            margin-top: 3rem;
+            grid-column: 1 / -1;
+            background-color: var(--card);
+            border-radius: var(--radius);
+            border: 1px solid var(--border);
+            padding: 1.5rem;
+        }
+
+        .tab-buttons {
+            display: flex;
+            gap: 1rem;
+            border-bottom: 2px solid var(--border);
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.5rem;
+        }
+
+        .tab-button {
+            padding: 1rem 1.5rem;
+            border: none;
+            background: none;
+            cursor: pointer;
+            font-weight: 500;
+            color: var(--muted-foreground);
+            position: relative;
+            transition: all 0.3s ease;
+        }
+
+        .tab-button:hover {
+            color: var(--foreground);
+        }
+
+        .tab-button.active {
+            color: var(--primary);
+            font-weight: 600;
+        }
+
+        .tab-button.active::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background-color: var(--primary);
+            border-radius: 2px;
+        }
+
+        .tab-content {
+            padding: 1rem;
+        }
+
+        .tab-panel {
+            display: none;
+            color: var(--card-foreground);
+            line-height: 1.6;
+        }
+
+        .tab-panel.active {
+            display: block;
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .related-products {
+            grid-column: 1 / -1;
+            margin-top: 3rem;
+            padding: 2rem;
+            background-color: var(--card);
+            border-radius: var(--radius);
+            border: 1px solid var(--border);
+        }
+
+        .related-products h2 {
+            margin-bottom: 2rem;
+            color: var(--foreground);
+            font-size: 1.5rem;
+            font-weight: 600;
+        }
+
+        .related-products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 2rem;
+        }
+
+        .related-product-card {
+            background-color: var(--background);
+            border-radius: var(--radius);
+            overflow: hidden;
+            border: 1px solid var(--border);
+            box-shadow: var(--shadow-sm);
+            transition: all 0.3s ease;
+        }
+
+        .related-product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .related-product-image {
+            width: 100%;
+            aspect-ratio: 1;
+            background-color: var(--secondary);
+            background-size: cover;
+            background-position: center;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .related-product-info {
+            padding: 1.25rem;
+        }
+
+        .related-product-title {
+            margin: 0;
+            font-size: 1rem;
+            color: var(--foreground);
+            font-weight: 500;
+            line-height: 1.4;
+        }
+
+        .related-product-price {
+            margin: 0.75rem 0 0;
+            color: var(--primary);
+            font-weight: 600;
+            font-size: 1.1rem;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <!-- Logo -->
+                <a href="index.html" class="logo">
+                    <div class="logo-icon">
+                        <svg class="store-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+                            <polyline points="9,22 9,12 15,12 15,22"></polyline>
+                        </svg>
+                    </div>
+                    <span class="logo-text">LocalMart</span>
+                </a>
+
+                <!-- Desktop Navigation -->
+                <nav class="nav-desktop">
+                    <a href="product-browsing.html" class="nav-link active">Browse Products</a>
+                    <a href="index.html#featured-vendors" class="nav-link">Featured Vendors</a>
+                    <a href="index.html#categories" class="nav-link">Categories</a>
+                </nav>
+
+                <!-- Search Bar -->
+                <div class="search-container">
+                    <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="11" cy="11" r="8"></circle>
+                        <path d="m21 21-4.35-4.35"></path>
+                    </svg>
+                    <input type="search" placeholder="Search products, vendors..." class="search-input">
+                </div>
+
+                <!-- Right Side Actions -->
+                <div class="header-actions">
+                    <!-- Role Badge -->
+                    <div class="role-badge">
+                        <svg class="role-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                            <circle cx="12" cy="7" r="4"></circle>
+                        </svg>
+                        <span>Customer</span>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <nav class="breadcrumb-nav">
+        <div class="container">
+            <ul class="breadcrumb-list">
+                <li class="breadcrumb-item">
+                    <a href="index.html" class="breadcrumb-link">
+                        <svg class="breadcrumb-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+                        </svg>
+                        <span>Home</span>
+                    </a>
+                </li>
+                <li class="breadcrumb-separator">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="breadcrumb-separator-icon">
+                        <path d="M9 18l6-6-6-6"></path>
+                    </svg>
+                </li>
+                <li class="breadcrumb-item">
+                    <a href="product-browsing.html" class="breadcrumb-link">
+                        <svg class="breadcrumb-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                            <rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect>
+                        </svg>
+                        <span>Products</span>
+                    </a>
+                </li>
+                <li class="breadcrumb-separator">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="breadcrumb-separator-icon">
+                        <path d="M9 18l6-6-6-6"></path>
+                    </svg>
+                </li>
+                <li class="breadcrumb-item">
+                    <span class="breadcrumb-current">Product Name</span>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="product-container">
+        <div class="product-images">
+            <div class="main-image"></div>
+            <div class="thumbnail-container">
+                <div class="thumbnail"></div>
+                <div class="thumbnail"></div>
+                <div class="thumbnail"></div>
+                <div class="thumbnail"></div>
+            </div>
+        </div>
+
+        <div class="product-details">
+            <h1 class="product-title">Product Name</h1>
+            <div class="rating">
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star-half-alt"></i>
+                <span>(4.5)</span>
+            </div>
+            <p class="product-price">$99.99</p>
+            <p class="product-description">
+                Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.
+            </p>
+            
+            <div class="quantity-selector">
+                <button onclick="decrementQuantity()">-</button>
+                <input type="number" id="quantity" value="1" min="1">
+                <button onclick="incrementQuantity()">+</button>
+            </div>
+
+            <div class="action-buttons">
+                <button class="add-to-cart">Add to Cart</button>
+                <button class="buy-now">Buy Now</button>
+            </div>
+        </div>
+
+        <div class="product-tabs">
+            <div class="tab-buttons">
+                <button class="tab-button active" onclick="openTab(event, 'description')">Description</button>
+                <button class="tab-button" onclick="openTab(event, 'specifications')">Specifications</button>
+                <button class="tab-button" onclick="openTab(event, 'reviews')">Reviews</button>
+            </div>
+
+            <div id="description" class="tab-panel active">
+                <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.</p>
+            </div>
+
+            <div id="specifications" class="tab-panel">
+                <ul>
+                    <li>Specification 1: Value</li>
+                    <li>Specification 2: Value</li>
+                    <li>Specification 3: Value</li>
+                    <li>Specification 4: Value</li>
+                </ul>
+            </div>
+
+            <div id="reviews" class="tab-panel">
+                <p>No reviews yet.</p>
+            </div>
+        </div>
+
+        <div class="related-products">
+            <h2>Related Products</h2>
+            <div class="related-products-grid">
+                <div class="related-product-card">
+                    <div class="related-product-image"></div>
+                    <div class="related-product-info">
+                        <h3 class="related-product-title">Related Product 1</h3>
+                        <p class="related-product-price">$79.99</p>
+                    </div>
+                </div>
+                <div class="related-product-card">
+                    <div class="related-product-image"></div>
+                    <div class="related-product-info">
+                        <h3 class="related-product-title">Related Product 2</h3>
+                        <p class="related-product-price">$89.99</p>
+                    </div>
+                </div>
+                <div class="related-product-card">
+                    <div class="related-product-image"></div>
+                    <div class="related-product-info">
+                        <h3 class="related-product-title">Related Product 3</h3>
+                        <p class="related-product-price">$69.99</p>
+                    </div>
+                </div>
+                <div class="related-product-card">
+                    <div class="related-product-image"></div>
+                    <div class="related-product-info">
+                        <h3 class="related-product-title">Related Product 4</h3>
+                        <p class="related-product-price">$99.99</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-main">
+                <div class="footer-section">
+                    <div class="footer-logo">
+                        <div class="logo-icon">
+                            <svg class="store-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+                                <polyline points="9,22 9,12 15,12 15,22"></polyline>
+                            </svg>
+                        </div>
+                        <span class="logo-text">LocalMart</span>
+                    </div>
+                    <p class="footer-description">
+                        Connecting communities through local commerce. Supporting small businesses 
+                        and bringing the best local products to your doorstep.
+                    </p>
+                </div>
+                <div class="footer-section">
+                    <h3 class="footer-title">Quick Links</h3>
+                    <nav class="footer-nav">
+                        <a href="index.html" class="footer-link">Home</a>
+                        <a href="product-browsing.html" class="footer-link">Browse Products</a>
+                        <a href="index.html#featured-vendors" class="footer-link">Featured Vendors</a>
+                        <a href="index.html#categories" class="footer-link">Categories</a>
+                    </nav>
+                </div>
+                
+                <div class="footer-section">
+                    <h3 class="footer-title">For Vendors</h3>
+                    <nav class="footer-nav">
+                        <a href="vendor-login.html" class="footer-link vendor-link">Vendor Login</a>
+                        <a href="vendor-register.html" class="footer-link vendor-link">Become a Vendor</a>
+                        <a href="vendors.html" class="footer-link vendor-link">Featured Vendors</a>
+                    </nav>
+                </div>
+                <div class="footer-section">
+                    <h3 class="footer-title">Contact & Support</h3>
+                    <div class="contact-info">
+                        <div class="contact-item">
+                            <svg class="contact-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                                <polyline points="22,6 12,13 2,6"></polyline>
+                            </svg>
+                            <span>email@localmart.com</span>
+                        </div>
+                        <div class="contact-item">
+                            <svg class="contact-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+                            </svg>
+                            <span>+631234567890</span>
+                        </div>
+                        <div class="contact-item">
+                            <svg class="contact-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                                <circle cx="12" cy="10" r="3"></circle>
+                            </svg>
+                            <span>Bayanan, Muntinlupa</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <div class="footer-bottom-content">
+                    <div class="footer-copyright">
+                        <span>© 2024 LocalMart. All rights reserved.</span>
+                    </div>
+                    <div class="footer-heart">
+                        <span>Made with</span>
+                        <svg class="heart-icon" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+                        </svg>
+                        <span>for local communities</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+    <script>
+        function incrementQuantity() {
+            const input = document.getElementById('quantity');
+            input.value = parseInt(input.value) + 1;
+        }
+
+        function decrementQuantity() {
+            const input = document.getElementById('quantity');
+            if (parseInt(input.value) > 1) {
+                input.value = parseInt(input.value) - 1;
+            }
+        }
+
+        function openTab(evt, tabName) {
+            const tabPanels = document.getElementsByClassName('tab-panel');
+            for (let panel of tabPanels) {
+                panel.classList.remove('active');
+            }
+
+            const tabButtons = document.getElementsByClassName('tab-button');
+            for (let button of tabButtons) {
+                button.classList.remove('active');
+            }
+
+            document.getElementById(tabName).classList.add('active');
+            evt.currentTarget.classList.add('active');
+        }
+    </script>
+</body>
+</html>

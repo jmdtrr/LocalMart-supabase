@@ -1,0 +1,322 @@
+/* Cart Page Styles */
+.cart-page {
+    padding: 2rem 0;
+}
+
+.page-title {
+    font-size: 2rem;
+    font-weight: 600;
+    margin-bottom: 2rem;
+    color: var(--foreground);
+    text-align: center;
+}
+
+@media (max-width: 768px) {
+    .page-title {
+        font-size: 1.5rem;
+        margin-bottom: 1.5rem;
+    }
+}
+
+.cart-layout {
+    display: grid;
+    grid-template-columns: 1fr 320px;
+    gap: 2rem;
+    align-items: start;
+}
+
+@media (max-width: 1024px) {
+    .cart-layout {
+        grid-template-columns: 1fr 280px;
+        gap: 1.5rem;
+    }
+}
+
+@media (max-width: 768px) {
+    .cart-layout {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+    }
+
+    .cart-page {
+        padding: 1rem 0;
+    }
+}
+
+/* Cart Items Section */
+.cart-items-section {
+    background-color: var(--background);
+    border-radius: var(--radius);
+    border: 1px solid var(--border);
+}
+
+.cart-list {
+    padding: 1.5rem;
+}
+
+.cart-item {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    gap: 1.5rem;
+    padding: 1.5rem;
+    border-bottom: 1px solid var(--border);
+    background-color: var(--background);
+}
+
+@media (max-width: 640px) {
+    .cart-item {
+        grid-template-columns: auto 1fr;
+        grid-template-areas: 
+            "image details"
+            "image actions";
+        gap: 1rem;
+        padding: 1rem;
+    }
+
+    .cart-item-image {
+        grid-area: image;
+        width: 100px;
+        height: 100px;
+    }
+
+    .cart-item-details {
+        grid-area: details;
+    }
+
+    .cart-item-actions {
+        grid-area: actions;
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .quantity-controls {
+        width: 100%;
+        justify-content: space-between;
+        padding: 0.5rem;
+    }
+
+    .remove-item {
+        margin-top: 0.5rem;
+        width: 100%;
+        justify-content: center;
+    }
+}
+
+.cart-item:last-child {
+    border-bottom: none;
+}
+
+.cart-item-image {
+    width: 120px;
+    height: 120px;
+    object-fit: cover;
+    border-radius: var(--radius);
+}
+
+.cart-item-details {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.cart-item-title {
+    font-size: 1.125rem;
+    font-weight: 600;
+    color: var(--foreground);
+    margin-bottom: 0.5rem;
+}
+
+.cart-item-vendor {
+    font-size: 0.875rem;
+    color: var(--muted-foreground);
+    margin-bottom: 0.5rem;
+}
+
+.cart-item-price {
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: var(--primary);
+}
+
+.cart-item-actions {
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+}
+
+.quantity-controls {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 0.375rem;
+    background-color: var(--background);
+}
+
+.quantity-controls button {
+    background: none;
+    border: none;
+    width: 32px;
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    color: var(--foreground);
+    font-size: 1.25rem;
+    border-radius: var(--radius-sm);
+    transition: all 0.2s;
+}
+
+.quantity-controls button:hover {
+    color: var(--primary);
+    background-color: var(--accent);
+}
+
+.quantity-controls button:active {
+    transform: scale(0.95);
+}
+
+.quantity-controls span {
+    min-width: 40px;
+    text-align: center;
+    font-weight: 500;
+    font-size: 1rem;
+}
+
+.remove-item {
+    background: none;
+    border: none;
+    color: var(--destructive);
+    cursor: pointer;
+    font-size: 0.875rem;
+    display: flex;
+    align-items: center;
+    gap: 0.375rem;
+    padding: 0.5rem;
+    border-radius: var(--radius);
+    transition: all 0.2s;
+}
+
+.remove-item:hover {
+    background-color: var(--destructive-foreground);
+    color: var(--destructive);
+}
+
+/* Order Summary Section */
+.order-summary-section {
+    position: sticky;
+    top: 5rem;
+}
+
+@media (max-width: 768px) {
+    .order-summary-section {
+        position: relative;
+        top: 0;
+    }
+}
+
+.order-summary-card {
+    background-color: var(--background);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1.5rem;
+    box-shadow: var(--shadow-sm);
+}
+
+.order-summary-card h2 {
+    font-size: 1.25rem;
+    font-weight: 600;
+    margin-bottom: 1.5rem;
+    color: var(--foreground);
+    padding-bottom: 0.75rem;
+    border-bottom: 1px solid var(--border);
+}
+
+.summary-row {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 1rem;
+    color: var(--foreground);
+    font-size: 0.875rem;
+}
+
+@media (min-width: 768px) {
+    .summary-row {
+        font-size: 1rem;
+    }
+}
+
+.summary-row.total {
+    margin-top: 1rem;
+    padding-top: 1rem;
+    border-top: 2px solid var(--border);
+    font-weight: 600;
+    font-size: 1.125rem;
+    color: var(--primary);
+}
+
+.checkout-btn {
+    width: 100%;
+    margin-top: 1.5rem;
+    padding: 0.875rem;
+    font-size: 1rem;
+    font-weight: 600;
+    transition: all 0.2s;
+}
+
+.checkout-btn:hover {
+    transform: translateY(-1px);
+    box-shadow: var(--shadow-md);
+}
+
+.continue-shopping {
+    width: 100%;
+    margin-top: 0.75rem;
+    padding: 0.75rem;
+}
+
+/* Empty Cart State */
+.empty-cart {
+    text-align: center;
+    padding: 3rem 1.5rem;
+    color: var(--muted-foreground);
+    background: linear-gradient(to bottom, var(--background), var(--accent));
+    border-radius: var(--radius);
+}
+
+.empty-cart p {
+    font-size: 1.125rem;
+    margin-bottom: 1.5rem;
+    color: var(--foreground);
+}
+
+.empty-cart-icon {
+    font-size: 3rem;
+    margin-bottom: 1.5rem;
+    color: var(--muted);
+    opacity: 0.5;
+}
+
+@media (max-width: 480px) {
+    .empty-cart {
+        padding: 2rem 1rem;
+    }
+
+    .empty-cart p {
+        font-size: 1rem;
+    }
+
+    .empty-cart-icon {
+        font-size: 2.5rem;
+    }
+
+    .cart-item-title {
+        font-size: 1rem;
+    }
+
+    .cart-item-price {
+        font-size: 1.125rem;
+    }
+}

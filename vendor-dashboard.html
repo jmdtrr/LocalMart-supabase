@@ -1,0 +1,1049 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vendor Dashboard - LocalMart</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="styles/mobile.css">
+    <link rel="icon" href="assets/favicon.svg">
+
+    
+    <style>
+        /* Modal Styles */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 1000;
+            backdrop-filter: blur(4px);
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: opacity 0.25s linear;
+        }
+        
+        .modal.active {
+            display: flex;
+            opacity: 1;
+        }
+
+        .modal-content {
+            background: var(--background);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow-lg);
+            width: 90%;
+            max-width: 500px;
+            position: relative;
+            transform: scale(0.95);
+            opacity: 0;
+            transition: transform 0.3s ease, opacity 0.3s ease;
+        }
+
+        .modal.active .modal-content {
+            transform: scale(1);
+            opacity: 1;
+        }
+
+        .modal-small {
+            max-width: 400px !important;
+        }
+
+        /* Tab Styles */
+        .tab-panel {
+            display: none;
+            opacity: 0;
+            transform: translateY(10px);
+            transition: opacity 0.3s ease, transform 0.3s ease;
+        }
+
+        .tab-panel.active {
+            display: block !important;
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        /* Ensure active tab is visible on load */
+        .tab-panel.active[style*="display: block"] {
+            display: block !important;
+        }
+
+        /* Tab Trigger Styles */
+        .tab-trigger {
+            position: relative;
+            transition: color 0.3s ease;
+        }
+
+        .tab-trigger::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: var(--primary);
+            transform: scaleX(0);
+            transition: transform 0.3s ease;
+        }
+
+        .tab-trigger.active::after {
+            transform: scaleX(1);
+        }
+
+        /* Card Animations */
+        .stat-card {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        /* Coming Soon Animation */
+        .coming-soon {
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Stats Change Animation */
+        .stat-value {
+            transition: color 0.3s ease;
+        }
+
+        .stat-value.updating {
+            color: var(--primary);
+        }
+
+        /* Mobile Responsive Styles */
+        @media (max-width: 768px) {
+            /* Header adjustments */
+            .dashboard-header-content {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 1rem;
+                padding: 1rem 0;
+            }
+
+            .dashboard-brand {
+                width: 100%;
+            }
+
+            .dashboard-title-section h1 {
+                font-size: 1.25rem;
+            }
+
+            .dashboard-subtitle {
+                font-size: 0.75rem;
+            }
+
+            .dashboard-actions {
+                width: 100%;
+                flex-direction: column;
+                gap: 0.75rem;
+                align-items: stretch;
+            }
+
+        .vendor-badge {
+            margin-right: 0;
+            justify-content: center;
+            padding: 0.5rem;
+            width: 100%;
+        }
+        
+        .vendor-info {
+            display: flex;
+            flex-direction: column;
+            margin-left: 0.5rem;
+        }
+        
+        .vendor-name {
+            font-weight: 600;
+            color: var(--text-primary);
+        }            .dashboard-actions .btn {
+                width: 100%;
+                justify-content: center;
+            }
+
+            .dashboard-actions .btn span {
+                flex: 1;
+            }
+
+            .btn-text-desktop {
+                display: none !important;
+            }
+
+            .btn-text-mobile {
+                display: inline !important;
+            }
+
+            /* Smaller icons on mobile */
+            .dashboard-actions .btn-icon {
+                width: 0.875rem !important;
+                height: 0.875rem !important;
+            }
+
+            /* Stats Grid - Single column on mobile */
+            .stats-grid {
+                grid-template-columns: 1fr;
+                gap: 1rem;
+                margin-bottom: 1.5rem;
+            }
+
+            .stat-card {
+                margin: 0;
+            }
+
+            .stat-content {
+                padding: 1rem;
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .stat-info {
+                width: 100%;
+            }
+
+            .stat-icon {
+                align-self: flex-start;
+            }
+
+            .stat-value {
+                font-size: 1.5rem;
+            }
+
+            /* Tabs - Horizontal scroll on mobile */
+            .tabs-header {
+                overflow-x: auto;
+                -webkit-overflow-scrolling: touch;
+                scrollbar-width: none;
+                margin: 0 -1rem;
+                padding: 0 1rem;
+            }
+
+            .tabs-header::-webkit-scrollbar {
+                display: none;
+            }
+
+            .tabs-list {
+                min-width: max-content;
+                padding: 0.25rem;
+            }
+
+            .tab-trigger {
+                padding: 0.75rem 1rem;
+                white-space: nowrap;
+                min-width: auto;
+            }
+
+            .tab-text {
+                display: inline;
+            }
+
+            /* Tab content */
+            .tab-content {
+                margin-top: 1rem;
+            }
+
+            .dashboard-card {
+                border-radius: var(--radius);
+            }
+
+            .card-header {
+                padding: 1rem;
+            }
+
+            .card-title {
+                font-size: 1.125rem;
+            }
+
+            .card-content {
+                padding: 1rem;
+            }
+
+            .coming-soon {
+                padding: 2rem 1rem;
+            }
+
+            .coming-soon-icon {
+                height: 2.5rem;
+                width: 2.5rem;
+            }
+
+            .coming-soon h3 {
+                font-size: 1.125rem;
+                margin: 0.75rem 0;
+            }
+
+            .coming-soon p {
+                font-size: 0.875rem;
+            }
+
+            /* Modal adjustments for mobile */
+            .modal-content {
+                width: 95%;
+                max-width: none;
+                margin: 1rem;
+                max-height: 90vh;
+                overflow-y: auto;
+            }
+
+            .modal-header {
+                padding: 1rem;
+            }
+
+            .modal-title {
+                font-size: 1.25rem;
+            }
+
+            .modal-description {
+                font-size: 0.875rem;
+            }
+
+            .modal-form {
+                padding: 1rem;
+            }
+
+            .form-row {
+                flex-direction: column;
+                gap: 0;
+            }
+
+            .form-group {
+                margin-bottom: 1rem;
+            }
+
+            .file-upload-container {
+                flex-direction: column;
+                gap: 0.75rem;
+            }
+
+            .file-upload-label {
+                width: 100%;
+            }
+
+            .modal-footer {
+                flex-direction: column-reverse;
+                gap: 0.75rem;
+                padding: 1rem;
+            }
+
+            .modal-footer .btn {
+                width: 100%;
+            }
+
+            /* Container padding */
+            .container {
+                padding: 0 0.75rem;
+            }
+
+            .dashboard-content {
+                padding: 1rem 0;
+            }
+
+            /* Form inputs - touch friendly */
+            .form-input,
+            .form-select,
+            .form-textarea {
+                font-size: 16px; /* Prevents zoom on iOS */
+                min-height: 44px;
+            }
+
+            /* Safe area insets for modern devices */
+            @supports (padding: max(0px)) {
+                .dashboard-header {
+                    padding-left: max(0.75rem, env(safe-area-inset-left));
+                    padding-right: max(0.75rem, env(safe-area-inset-right));
+                }
+
+                .container {
+                    padding-left: max(0.75rem, env(safe-area-inset-left));
+                    padding-right: max(0.75rem, env(safe-area-inset-right));
+                }
+
+                .modal-content {
+                    padding-bottom: max(1rem, env(safe-area-inset-bottom));
+                }
+            }
+        }
+
+        /* Small mobile devices (up to 480px) */
+        @media (max-width: 480px) {
+            .dashboard-title-section h1 {
+                font-size: 1.125rem;
+            }
+
+            .dashboard-subtitle {
+                font-size: 0.7rem;
+            }
+
+            .dashboard-icon {
+                padding: 0.375rem;
+            }
+
+            .dashboard-icon .store-icon {
+                height: 1.5rem;
+                width: 1.5rem;
+            }
+
+            .vendor-avatar {
+                width: 1.75rem;
+                height: 1.75rem;
+            }
+
+            .stat-value {
+                font-size: 1.25rem;
+            }
+
+            .stat-label {
+                font-size: 0.7rem;
+            }
+
+            .tab-trigger {
+                padding: 0.625rem 0.75rem;
+                font-size: 0.8125rem;
+            }
+
+            .tab-icon {
+                height: 0.875rem;
+                width: 0.875rem;
+            }
+
+            /* Even smaller icons on very small screens */
+            .dashboard-actions .btn-icon {
+                width: 0.75rem !important;
+                height: 0.75rem !important;
+            }
+
+            .modal-content {
+                width: 100%;
+                margin: 0.5rem;
+                border-radius: var(--radius);
+            }
+
+            .card-header {
+                padding: 0.875rem;
+            }
+
+            .card-content {
+                padding: 0.875rem;
+            }
+        }
+
+        /* Tablet adjustments (768px to 1024px) */
+        @media (min-width: 769px) and (max-width: 1024px) {
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .dashboard-header-content {
+                padding: 1.25rem 0;
+            }
+
+            .dashboard-actions {
+                gap: 0.75rem;
+            }
+        }
+
+        /* Touch device optimizations */
+        @media (hover: none) and (pointer: coarse) {
+            .btn {
+                min-height: 44px;
+                min-width: 44px;
+            }
+
+            .tab-trigger {
+                min-height: 44px;
+            }
+
+            .modal-close {
+                min-height: 44px;
+                min-width: 44px;
+            }
+
+            .stat-card:hover {
+                transform: none;
+            }
+        }
+
+        /* Landscape mobile adjustments */
+        @media (max-width: 768px) and (orientation: landscape) {
+            .modal-content {
+                max-height: 85vh;
+            }
+
+            .dashboard-header-content {
+                flex-direction: row;
+                align-items: center;
+            }
+
+            .dashboard-actions {
+                flex-direction: row;
+                width: auto;
+            }
+
+            .dashboard-actions .btn {
+                width: auto;
+            }
+
+            .btn-text-desktop {
+                display: inline !important;
+            }
+
+            .btn-text-mobile {
+                display: none !important;
+            }
+        }
+
+        /* Ensure desktop text shows on larger screens */
+        @media (min-width: 769px) {
+            .btn-text-desktop {
+                display: inline !important;
+            }
+
+            .btn-text-mobile {
+                display: none !important;
+            }
+        }
+    </style>
+    
+</head>
+<body class="dashboard-page">
+    <!-- Header -->
+    <div class="dashboard-header">
+        <div class="container">
+            <div class="dashboard-header-content">
+                <div class="dashboard-brand">
+                    <div class="dashboard-icon">
+                        <svg class="store-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+                            <polyline points="9,22 9,12 15,12 15,22"></polyline>
+                        </svg>
+                    </div>
+                    <div class="dashboard-title-section">
+                        <h1 class="dashboard-title">Vendor Portal</h1>
+                        <p class="dashboard-subtitle">Manage your store and products</p>
+                    </div>
+                </div>
+                
+                <div class="dashboard-actions">
+                    <div class="vendor-badge">
+                        <div class="vendor-avatar">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M3 21h18"></path>
+                                <path d="M5 21V7l8-4v18"></path>
+                                <path d="M19 21V11l-6-4"></path>
+                            </svg>
+                        </div>
+                        <div class="vendor-info">
+                            <span class="vendor-name" id="vendorOwnerName">Loading...</span>
+                            <span class="vendor-label">Vendor</span>
+                        </div>
+                    </div>
+                    
+                    <button class="btn btn-primary btn-sm" onclick="openAddProductModal()" style="display:inline-flex;align-items:center;gap:0.5rem;">
+                        <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:1rem;height:1rem;display:block;">
+                            <line x1="12" y1="5" x2="12" y2="19"></line>
+                            <line x1="5" y1="12" x2="19" y2="12"></line>
+                        </svg>
+                        <span class="btn-text-desktop" style="line-height:1;">Add New Product</span>
+                        <span class="btn-text-mobile" style="line-height:1;display:none;">Add Product</span>
+                    </button>
+                    
+                    <button class="btn btn-outline btn-sm" onclick="openSettings()">
+                        <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="12" cy="12" r="3"></circle>
+                            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1 1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+                        </svg>
+                        Settings
+                    </button>
+                    
+                    <button class="btn btn-outline btn-sm btn-logout" onclick="confirmLogout()">
+                        <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+                            <polyline points="16,17 21,12 16,7"></polyline>
+                            <line x1="21" y1="12" x2="9" y2="12"></line>
+                        </svg>
+                        Logout
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Dashboard Content -->
+    <div class="container">
+        <div class="dashboard-content">
+            <!-- Stats Cards -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-content">
+                        <div class="stat-info">
+                            <p class="stat-label">Total Products</p>
+                            <h3 class="stat-value" data-stat="products">-</h3>
+                            <p class="stat-change" id="products-change">Loading...</p>
+                        </div>
+                        <div class="stat-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path>
+                                <polyline points="3.27,6.96 12,12.01 20.73,6.96"></polyline>
+                                <line x1="12" y1="22.08" x2="12" y2="12"></line>
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-content">
+                        <div class="stat-info">
+                            <p class="stat-label">Active Orders</p>
+                            <h3 class="stat-value" data-stat="orders">-</h3>
+                            <p class="stat-change" id="orders-change">Loading...</p>
+                        </div>
+                        <div class="stat-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <circle cx="9" cy="21" r="1"></circle>
+                                <circle cx="20" cy="21" r="1"></circle>
+                                <path d="m1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-content">
+                        <div class="stat-info">
+                            <p class="stat-label">Low Stock Items</p>
+                            <h3 class="stat-value">8</h3>
+                            <p class="stat-change negative">+2</p>
+                        </div>
+                        <div class="stat-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M9 12l2 2 4-4"></path>
+                                <path d="M21 12c.552 0 1-.448 1-1V5c0-.552-.448-1-1-1H3c-.552 0-1 .448-1 1v6c0 .552.448 1 1 1h18z"></path>
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-content">
+                        <div class="stat-info">
+                            <p class="stat-label">Monthly Sales</p>
+                            <h3 class="stat-value" data-stat="sales">-</h3>
+                            <p class="stat-change" id="sales-change">Loading...</p>
+                        </div>
+                        <div class="stat-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M18 20V10"></path>
+                                <path d="M12 20V4"></path>
+                                <path d="M6 20v-6"></path>
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        
+            <!-- Main Content Tabs -->
+            <div class="dashboard-tabs">
+                <div class="tabs-header">
+                    <div class="tabs-list">
+                        <button class="tab-trigger active" data-tab="inventory">
+                            <svg class="tab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path>
+                                <polyline points="3.27,6.96 12,12.01 20.73,6.96"></polyline>
+                                <line x1="12" y1="22.08" x2="12" y2="12"></line>
+                            </svg>
+                            <span class="tab-text">Inventory</span>
+                        </button>
+                        <button class="tab-trigger" data-tab="products">
+                            <svg class="tab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <circle cx="9" cy="21" r="1"></circle>
+                                <circle cx="20" cy="21" r="1"></circle>
+                                <path d="m1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+                            </svg>
+                            <span class="tab-text">Products</span>
+                        </button>
+                        <button class="tab-trigger" data-tab="orders">
+                            <svg class="tab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                                <polyline points="14,2 14,8 20,8"></polyline>
+                                <line x1="16" y1="13" x2="8" y2="13"></line>
+                                <line x1="16" y1="17" x2="8" y2="17"></line>
+                                <polyline points="10,9 9,9 8,9"></polyline>
+                            </svg>
+                            <span class="tab-text">Orders</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Tab Content -->
+                <div class="tab-content">
+                    <!-- Inventory Tab -->
+                    <div class="tab-panel active" id="inventory" style="display: block;">
+                        <div class="dashboard-card">
+                            <div class="card-header">
+                                <h2 class="card-title">Inventory Management</h2>
+                            </div>
+                            <div class="card-content">
+                                <div class="coming-soon">
+                                    <svg class="coming-soon-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <circle cx="12" cy="12" r="10"></circle>
+                                        <line x1="12" y1="8" x2="12" y2="12"></line>
+                                        <line x1="12" y1="16" x2="12.01" y2="16"></line>
+                                    </svg>
+                                    <h3>Inventory Management</h3>
+                                    <p>Track your stock levels, set reorder points, and manage inventory efficiently.</p>
+                                    <p class="coming-soon-text">This feature is coming soon...</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Products Tab -->
+                    <div class="tab-panel" id="products">
+                        <div class="dashboard-card">
+                            <div class="card-header">
+                                <h2 class="card-title">Product Management</h2>
+                            </div>
+                            <div class="card-content">
+                                <div class="coming-soon">
+                                    <svg class="coming-soon-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path>
+                                        <polyline points="3.27,6.96 12,12.01 20.73,6.96"></polyline>
+                                        <line x1="12" y1="22.08" x2="12" y2="12"></line>
+                                    </svg>
+                                    <h3>Product Management</h3>
+                                    <p>Add, edit, and manage your product catalog with ease.</p>
+                                    <p class="coming-soon-text">This feature is coming soon...</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Orders Tab -->
+                    <div class="tab-panel" id="orders">
+                        <div class="dashboard-card">
+                            <div class="card-header">
+                                <h2 class="card-title">Order Management</h2>
+                            </div>
+                            <div class="card-content">
+                                <div class="coming-soon">
+                                    <svg class="coming-soon-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                                        <polyline points="14,2 14,8 20,8"></polyline>
+                                        <line x1="16" y1="13" x2="8" y2="13"></line>
+                                        <line x1="16" y1="17" x2="8" y2="17"></line>
+                                        <polyline points="10,9 9,9 8,9"></polyline>
+                                    </svg>
+                                    <h3>Order Management</h3>
+                                    <p>Process orders, track shipments, and manage customer requests.</p>
+                                    <p class="coming-soon-text">This feature is coming soon...</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add Product Modal -->
+    <div class="modal" id="addProductModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title">Add New Product</h2>
+                <p class="modal-description">
+                    Fill in the details for your new product. All fields are required.
+                </p>
+                <button class="modal-close" onclick="closeAddProductModal()">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="18" y1="6" x2="6" y2="18"></line>
+                        <line x1="6" y1="6" x2="18" y2="18"></line>
+                    </svg>
+                </button>
+            </div>
+            
+            <form class="modal-form" id="addProductForm">
+                <div class="form-group">
+                    <label for="productName" class="form-label">Product Name</label>
+                    <input
+                        type="text"
+                        id="productName"
+                        name="productName"
+                        placeholder="Enter product name"
+                        class="form-input"
+                        required
+                    />
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="productCategory" class="form-label">Category</label>
+                        <select id="productCategory" name="productCategory" class="form-select" required>
+                            <option value="">Select category</option>
+                            <option value="electronics">Electronics</option>
+                            <option value="clothing">Clothing</option>
+                            <option value="food">Food & Beverages</option>
+                            <option value="home">Home & Garden</option>
+                            <option value="other">Other</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="productStock" class="form-label">Stock Quantity</label>
+                        <input
+                            type="number"
+                            id="productStock"
+                            name="productStock"
+                            placeholder="Enter quantity"
+                            class="form-input"
+                            min="0"
+                            required
+                        />
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="productPrice" class="form-label">Price (₱)</label>
+                    <input
+                        type="number"
+                        id="productPrice"
+                        name="productPrice"
+                        placeholder="Enter price"
+                        class="form-input"
+                        min="0"
+                        step="0.01"
+                        required
+                    />
+                </div>
+                
+                <div class="form-group">
+                    <label for="productDescription" class="form-label">Description</label>
+                    <textarea
+                        id="productDescription"
+                        name="productDescription"
+                        placeholder="Enter product description"
+                        class="form-textarea"
+                        rows="4"
+                        required
+                    ></textarea>
+                </div>
+                
+                    <div class="form-group">
+                        <label for="productImage" class="form-label">Product Image</label>
+                        <div class="file-upload-container">
+                            <input
+                                type="file"
+                                id="productImage"
+                                name="productImage"
+                                accept="image/*"
+                                class="file-input"
+                            />
+                            <label for="productImage" class="file-upload-label">
+                                <svg class="upload-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                                    <polyline points="7,10 12,15 17,10"></polyline>
+                                    <line x1="12" y1="15" x2="12" y2="3"></line>
+                                </svg>
+                                <span class="upload-text" id="uploadText">Upload image</span>
+                            </label>
+                            <button type="button" class="btn btn-outline btn-sm" onclick="removeImage()" id="removeImageBtn" style="display: none;">
+                                Remove
+                            </button>
+                        </div>
+                        <div id="imagePreview" class="image-preview"></div>
+                    </div>
+
+                    <style>
+                        .image-preview {
+                            display: none;
+                            width: 200px;
+                            height: 200px;
+                            margin-top: 1rem;
+                            border-radius: var(--radius);
+                            background-size: cover;
+                            background-position: center;
+                            background-repeat: no-repeat;
+                            border: 2px solid var(--border-color);
+                        }
+                    </style>                <div class="modal-footer">
+                    <button type="button" class="btn btn-outline" onclick="closeAddProductModal()">
+                        Cancel
+                    </button>
+                    <button type="submit" class="btn btn-primary">
+                        Add Product
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+ <!-- js for add new product-->
+
+<script type="module">
+
+
+const addProductForm = document.getElementById('addProductForm');
+const uploadInput = document.getElementById('productImage');
+let uploadedImageUrl = null;
+
+// Optional: Preview image
+uploadInput.addEventListener('change', async (e) => {
+    const file = e.target.files[0];
+    if (!file) return;
+
+    const fileExt = file.name.split('.').pop();
+    const fileName = `${Math.random()}.${fileExt}`;
+    const filePath = `product-images/${fileName}`;
+
+    // Upload image to Supabase Storage
+    const { data, error } = await supabase.storage
+        .from('product-images') // Make sure you created this bucket in Supabase
+        .upload(filePath, file, { cacheControl: '3600', upsert: false });
+
+    if (error) {
+        console.error('Image upload error:', error);
+        alert('❌ Failed to upload image');
+        return;
+    }
+
+    uploadedImageUrl = supabase
+        .storage
+        .from('product-images')
+        .getPublicUrl(filePath).data.publicUrl;
+
+    document.getElementById('imagePreview').style.backgroundImage = `url(${uploadedImageUrl})`;
+    document.getElementById('imagePreview').style.display = 'block';
+});
+
+// Handle form submission
+addProductForm.addEventListener('submit', async (e) => {
+    e.preventDefault();
+
+    // Replace this with the currently logged-in vendor ID
+   
+
+    const productName = document.getElementById('productName').value;
+    const productCategory = document.getElementById('productCategory').value;
+    const productStock = parseInt(document.getElementById('productStock').value);
+    const productPrice = parseFloat(document.getElementById('productPrice').value);
+    const productDescription = document.getElementById('productDescription').value;
+
+    // Insert into Supabase
+    const { data, error } = await supabase
+        .from('products')
+        .insert([
+            {
+                vendor_id: vendorId,
+                name: productName,
+                category: productCategory,
+                stock_quantity: productStock,
+                price: productPrice,
+                description: productDescription,
+                image_url: uploadedImageUrl || null
+            }
+        ]);
+
+    if (error) {
+        console.error('Error adding product:', error);
+        alert('❌ Failed to add product: ' + error.message);
+    } else {
+        console.log('Product added:', data);
+        alert('🎉 Product successfully added!');
+        addProductForm.reset();
+        uploadedImageUrl = null;
+        document.getElementById('imagePreview').style.display = 'none';
+        closeAddProductModal();
+    }
+});
+</script>
+
+
+
+    <!-- Logout Confirmation Modal -->
+    <div class="modal" id="logoutModal">
+        <div class="modal-content modal-small">
+            <div class="modal-header">
+                <h2 class="modal-title">Are you sure you want to logout?</h2>
+                <p class="modal-description">
+                    You will be redirected to the home page.
+                </p>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-outline" onclick="closeLogoutModal()">
+                    Cancel
+                </button>
+                <button type="button" class="btn btn-destructive" onclick="logout()">
+                    Logout
+                </button>
+            </div>
+        </div>
+    </div>
+
+    
+    <script type="module">
+        import { createClient } from 'https://esm.sh/@supabase/supabase-js@2.38.4'
+        window.supabaseCreateClient = createClient;
+    </script>
+    <script type="module" src="supabaseClient.js"></script>
+    <script src="dashboard-script.js"></script>
+
+    <script type="module">
+        // Check authentication status on page load
+        document.addEventListener('DOMContentLoaded', async function() {
+            try {
+                if (!window.supabase) {
+                    console.error('Supabase client not initialized');
+                    window.location.href = 'vendor-login.html';
+                    return;
+                }
+
+                const { data: { session }, error } = await window.supabase.auth.getSession();
+                if (error || !session) {
+                    console.log('No active session found');
+                    window.location.href = 'vendor-login.html';
+                    return;
+                }
+
+                // Check if user is a vendor
+                const { data: vendorData, error: vendorError } = await window.supabase
+                    .from('vendors')
+                    .select('*')
+                    .eq('user_id', session.user.id)
+                    .single();
+                    const vendorId = vendorData?.id;
+
+                    
+                if (vendorError || !vendorData) {
+                    console.error('Not a vendor account');
+                    window.location.href = 'vendor-login.html';
+                    return;
+                }
+
+                // Update UI with vendor info
+                document.querySelector('.vendor-name').textContent = vendorData.business_name;
+            } catch (err) {
+                console.error('Error checking auth:', err);
+                window.location.href = 'vendor-login.html';
+
+                
+            }
+        });
+    </script>
+   
+</body>
+</html>

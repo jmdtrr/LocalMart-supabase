@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Customer Dashboard - LocalMart</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="styles/customer-dashboard.css">
+    <link rel="stylesheet" href="styles/mobile.css">
+    <link rel="icon" href="assets/favicon.svg">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Supabase -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="supabaseClient.js"></script>
+    <script src="products.js"></script>
+    <script src="customer-dashboard.js"></script>
+</head>
+<body>
+    <button class="mobile-menu-toggle">
+        <i class="fas fa-bars"></i>
+    </button>
+    <div class="mobile-menu-overlay"></div>
+    <div class="dashboard-container">
+        <!-- Sidebar -->
+        <aside class="dashboard-sidebar">
+            <div class="sidebar-header">
+                <a href="index.html" class="logo-link" style="text-decoration: none; color: inherit;">
+                    <div class="logo-icon">
+                        <svg class="store-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+                            <polyline points="9,22 9,12 15,12 15,22"></polyline>
+                        </svg>
+                    </div>
+                    <h2>Customer Dashboard</h2>
+                </a>
+            </div>            <nav class="sidebar-nav">
+                <ul>
+                    <li>
+                        <a href="#profile"><i class="fas fa-user"></i> Profile</a>
+                    </li>
+                    <li class="active">
+                        <a href="#products"><i class="fas fa-shopping-cart"></i> Products</a>
+                    </li>
+                    <li>
+                        <a href="#orders"><i class="fas fa-shopping-bag"></i> Orders</a>
+                    </li>
+                    <li>
+                        <a href="#addresses"><i class="fas fa-map-marker-alt"></i> Addresses</a>
+                    </li>
+                    <li>
+                        <a href="#payment"><i class="fas fa-credit-card"></i> Payment Methods</a>
+                    </li>
+                    <li>
+                        <a href="#settings"><i class="fas fa-cog"></i> Settings</a>
+                    </li>
+                    <li class="logout">
+                        <a href="#logout"><i class="fas fa-sign-out-alt"></i> Logout</a>
+                    </li>
+                </ul>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="dashboard-main">
+            <header class="dashboard-header">
+                <div class="header-search">
+                    <input type="search" placeholder="Search...">
+                </div>
+                <div class="header-actions">
+                    <button class="notification-btn">
+                        <i class="fas fa-bell"></i>
+                        <span class="notification-badge">3</span>
+                    </button>
+                    <div class="user-profile">
+                        <img src="assets/default-avatar.png" alt="User Avatar">
+                        <span>Loading...</span>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Content Area -->
+            <div class="dashboard-content">
+                <!-- Profile Section -->
+                <section id="profile" class="dashboard-section">
+                    <h2>My Profile</h2>
+                    <div class="profile-card">
+                        <div class="profile-info">
+                            <div class="profile-image-container">
+                                <img src="assets/default-avatar.png" alt="Profile Picture" class="profile-picture">
+                                <button type="button" class="change-photo-btn">
+                                    <i class="fas fa-camera"></i>
+                                    Change Photo
+                                </button>
+                            </div>
+
+                            <div class="profile-details">
+                                <form class="profile-form">
+                                    <div class="profile-form-grid">
+                                        <div class="form-group">
+                                            <label for="firstName">First Name</label>
+                                            <input type="text" id="firstName" name="firstName" class="form-input" required>
+                                        </div>
+                                        <div class="form-group">
+                                            <label for="lastName">Last Name</label>
+                                            <input type="text" id="lastName" name="lastName" class="form-input" required>
+                                        </div>
+                                        <div class="form-group">
+                                            <label for="email">Email</label>
+                                            <input type="email" id="email" name="email" class="form-input">
+                                        </div>
+                                        <div class="form-group">
+                                            <label for="phone">Phone Number</label>
+                                            <input type="tel" id="phone" name="phone" class="form-input">
+                                        </div>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="address">Address</label>
+                                        <textarea id="address" name="address" class="form-input" rows="3"></textarea>
+                                    </div>
+                                    <button type="submit" class="btn btn-primary">Save Changes</button>
+                                </form>
+                            </div>
+                        </div>
+                        <div class="profile-stats">
+                            <div class="stat-card">
+                                <h4>Total Orders</h4>
+                                <p>24</p>
+                            </div>
+                            <div class="stat-card">
+                                <h4>Active Orders</h4>
+                                <p>2</p>
+                            </div>
+                            <div class="stat-card">
+                                <h4>Reviews</h4>
+                                <p>8</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Products Section -->
+                <section id="products" class="dashboard-section active">
+                    <h2>Available Products</h2>
+                    <div class="products-grid">
+                        <!-- Products will be loaded here -->
+                        <div class="loading">Loading products...</div>
+                    </div>
+                </section>
+
+                <!-- Orders Section -->
+                <section id="orders" class="dashboard-section">
+                    <h2>My Orders</h2>
+                    <div class="orders-tabs">
+                        <button class="tab-btn active" data-tab="current">Current Orders</button>
+                        <button class="tab-btn" data-tab="past">Past Orders</button>
+                    </div>
+                    
+                    <div class="orders-content" id="current">
+                        <div class="order-card">
+                            <div class="order-header">
+                                <h4>Order #12345</h4>
+                                <span class="order-status processing">
+                                    Processing
+                                </span>
+                            </div>
+                            <div class="order-items">
+                                <img src="../assets/product-1.jpg" alt="Product" class="order-item-image">
+                                <div class="order-details">
+                                    <h5>Fresh Vegetables Bundle</h5>
+                                    <div class="order-info">
+                                        <p>Quantity: 1</p>
+                                        <p class="order-price">₱250.00</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="order-footer">
+                                <p>Ordered on: Nov 6, 2025</p>
+                                <button class="btn btn-outline btn-sm">
+                                    <i class="fas fa-truck"></i>
+                                    Track Order
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="orders-content hidden" id="past">
+                        <div class="order-card">
+                            <div class="order-header">
+                                <h4>Order #12340</h4>
+                                <span class="order-status completed">Completed</span>
+                            </div>
+                            <div class="order-items">
+                                <img src="../assets/product-2.jpg" alt="Product" class="order-item-image">
+                                <div class="order-details">
+                                    <h5>Organic Fruits Pack</h5>
+                                    <p>Quantity: 2</p>
+                                    <p>₱450.00</p>
+                                </div>
+                            </div>
+                            <div class="order-footer">
+                                <p>Delivered on: Nov 1, 2025</p>
+                                <button class="btn btn-outline">Buy Again</button>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Payment Methods Section -->
+                <section id="payment" class="dashboard-section">
+                    <h2>Payment Methods</h2>
+                    <div class="payment-options">
+                        <div class="payment-card">
+                            <input type="radio" name="payment" id="cod" checked>
+                            <label for="cod" class="payment-label">
+                                <i class="fas fa-money-bill-wave"></i>
+                                <span>Cash on Delivery</span>
+                                <span class="default-badge">Default</span>
+                            </label>
+                        </div>
+                        <div class="payment-card">
+                            <input type="radio" name="payment" id="gcash">
+                            <label for="gcash" class="payment-label">
+                                <i class="fas fa-mobile-alt"></i>
+                                <span>GCash</span>
+                                <button class="btn btn-link set-default">Set as Default</button>
+                            </label>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        async function handleLogout() {
+            try {
+                await window.supabase.auth.signOut();
+                localStorage.removeItem('user');
+                window.location.href = 'customer-login.html';
+            } catch (err) {
+                console.error('Error logging out:', err);
+                alert('Failed to log out. Please try again.');
+            }
+        }
+
+        async function handleProfileUpdate(e) {
+            e.preventDefault();
+            const user = JSON.parse(localStorage.getItem('user'));
+            if (!user) return;
+
+            try {
+                const form = e.target;
+                const updates = {
+                    first_name: form.firstName.value,
+                    last_name: form.lastName.value,
+                    email: form.email.value,
+                    phone: form.phone.value
+                };
+
+                const { error } = await window.supabase
+                    .from('customer_profiles')
+                    .update(updates)
+                    .eq('user_id', user.id);
+
+                if (error) throw error;
+
+                alert('Profile updated successfully!');
+                window.location.reload();
+
+            } catch (err) {
+                console.error('Error updating profile:', err);
+                alert('Failed to update profile. Please try again.');
+            }
+        }
+
+        async function handleProfilePhotoChange() {
+            const input = document.createElement('input');
+            input.type = 'file';
+            input.accept = 'image/*';
+            
+            input.onchange = async (e) => {
+                const file = e.target.files[0];
+                if (!file) return;
+
+                try {
+                    const user = JSON.parse(localStorage.getItem('user'));
+                    if (!user) throw new Error('Not logged in');
+
+                    const fileExt = file.name.split('.').pop();
+                    const fileName = `${user.id}-${Date.now()}.${fileExt}`;
+                    
+                    const { data, error: uploadError } = await window.supabase
+                        .storage
+                        .from('avatars')
+                        .upload(fileName, file);
+
+                    if (uploadError) throw uploadError;
+
+                    const { data: { publicUrl } } = window.supabase
+                        .storage
+                        .from('avatars')
+                        .getPublicUrl(fileName);
+
+                    const { error: updateError } = await window.supabase
+                        .from('customer_profiles')
+                        .update({ avatar_url: publicUrl })
+                        .eq('user_id', user.id);
+
+                    if (updateError) throw updateError;
+
+                    document.querySelectorAll('.profile-picture, .user-profile img')
+                        .forEach(img => { img.src = publicUrl; });
+
+                } catch (err) {
+                    console.error('Error updating profile photo:', err);
+                    alert('Failed to update profile photo');
+                }
+            };
+
+            input.click();
+        }
+    </script>
+</body>
+</html>

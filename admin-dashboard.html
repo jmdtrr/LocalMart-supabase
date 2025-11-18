@@ -1,0 +1,743 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - LocalMart</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="admin-dashboard.css">
+    <link rel="icon" href="assets/favicon.svg">
+</head>
+<body class="dashboard-page">
+    <header class="dashboard-header">
+        <div class="container">
+            <div class="dashboard-header-content">
+                <div class="dashboard-brand">
+                    <div class="dashboard-icon">
+                        <svg class="store-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+                            <polyline points="9,22 9,12 15,12 15,22"></polyline>
+                        </svg>
+                    </div>
+                    <div class="dashboard-title-section">
+                        <h1>Admin Dashboard</h1>
+                        <p class="dashboard-subtitle">Manage vendors, products, and platform settings</p>
+                    </div>
+                </div>
+                <div class="dashboard-actions">
+                    <a href="index.html" class="btn btn-outline btn-sm js-logout" aria-label="Logout and go to main page">Logout</a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="dashboard-content">
+        <div class="container">
+            <section class="dashboard-section">
+                <div class="section-header">
+                    <h2>Platform Modules</h2>
+                    <p class="section-description">Navigate core administration workspaces in a single place.</p>
+                </div>
+
+                <div class="dashboard-tabs">
+                    <div class="tabs-header">
+                        <div class="tabs-list" role="tablist" aria-label="Admin dashboard modules">
+                            <button class="tab-trigger active" role="tab" id="tab-overview-trigger" data-target="tab-overview" aria-controls="tab-overview" aria-selected="true" tabindex="0">
+                                <span class="tab-icon" aria-hidden="true">📊</span>
+                                <span class="tab-text">Overview</span>
+                            </button>
+                            <button class="tab-trigger" role="tab" id="tab-products-trigger" data-target="tab-products" aria-controls="tab-products" aria-selected="false" tabindex="-1">
+                                <span class="tab-icon" aria-hidden="true">🛒</span>
+                                <span class="tab-text">Products</span>
+                            </button>
+                            <button class="tab-trigger" role="tab" id="tab-orders-trigger" data-target="tab-orders" aria-controls="tab-orders" aria-selected="false" tabindex="-1">
+                                <span class="tab-icon" aria-hidden="true">📦</span>
+                                <span class="tab-text">Orders</span>
+                            </button>
+                            <button class="tab-trigger" role="tab" id="tab-vendors-trigger" data-target="tab-vendors" aria-controls="tab-vendors" aria-selected="false" tabindex="-1">
+                                <span class="tab-icon" aria-hidden="true">🏪</span>
+                                <span class="tab-text">Vendors</span>
+                            </button>
+                            <button class="tab-trigger" role="tab" id="tab-customers-trigger" data-target="tab-customers" aria-controls="tab-customers" aria-selected="false" tabindex="-1">
+                                <span class="tab-icon" aria-hidden="true">👥</span>
+                                <span class="tab-text">Customers</span>
+                            </button>
+                            <button class="tab-trigger" role="tab" id="tab-reports-trigger" data-target="tab-reports" aria-controls="tab-reports" aria-selected="false" tabindex="-1">
+                                <span class="tab-icon" aria-hidden="true">📈</span>
+                                <span class="tab-text">Reports</span>
+                            </button>
+                            <button class="tab-trigger" role="tab" id="tab-payments-trigger" data-target="tab-payments" aria-controls="tab-payments" aria-selected="false" tabindex="-1">
+                                <span class="tab-icon" aria-hidden="true">💳</span>
+                                <span class="tab-text">Payments</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="tab-content">
+                        <div class="tab-panel active" id="tab-overview" role="tabpanel" aria-labelledby="tab-overview-trigger">
+                            <h3>Dashboard (Overview)</h3>
+                            <p>Monitor KPIs at a glance: revenue trends, total orders, new signups, active users, and highlight cards for top-selling products. Interactive charts help you compare performance across time ranges.</p>
+                            <ul>
+                                <li>Revenue, order volume, and customer growth snapshots.</li>
+                                <li>Real-time activity feed and alerts for anomalies.</li>
+                                <li>Top-performing products and categories leaderboard.</li>
+                            </ul>
+                        </div>
+                        <div class="tab-panel" id="tab-products" role="tabpanel" aria-labelledby="tab-products-trigger" hidden>
+                            <h3>Products Management</h3>
+                            <p class="tab-intro">Quickly create listings, review your catalogue, and keep stock levels healthy.</p>
+                            <div class="table-toolbar">
+                                <button class="btn btn-primary btn-sm">Add Product</button>
+                                <div class="table-toolbar-actions">
+                                    <input type="search" class="table-search" placeholder="Search products...">
+                                    <button class="btn btn-outline btn-sm">Export CSV</button>
+                                </div>
+                            </div>
+                            <div class="table-scroll">
+                                <table class="data-table table-with-actions">
+                                    <thead>
+                                        <tr>
+                                            <th>Product</th>
+                                            <th>SKU</th>
+                                            <th>Category</th>
+                                            <th>Stock</th>
+                                            <th>Status</th>
+                                            <th>Actions</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td>Fresh Brew Coffee Beans</td>
+                                            <td>LM-1420</td>
+                                            <td>Beverages</td>
+                                            <td>42</td>
+                                            <td><span class="status-badge active">Live</span></td>
+                                            <td class="table-actions">
+                                                <button class="btn btn-outline btn-xs js-edit-row" data-entity="Product" data-name="Fresh Brew Coffee Beans" data-id="LM-1420" data-status="active">Edit</button>
+                                                <button class="btn btn-destructive btn-xs js-delete-row" data-entity="Product" data-name="Fresh Brew Coffee Beans" data-id="LM-1420">Delete</button>
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td>Handmade Ceramic Mug</td>
+                                            <td>LM-1852</td>
+                                            <td>Home &amp; Living</td>
+                                            <td>12</td>
+                                            <td><span class="status-badge pending">Draft</span></td>
+                                            <td class="table-actions">
+                                                <button class="btn btn-outline btn-xs js-edit-row" data-entity="Product" data-name="Handmade Ceramic Mug" data-id="LM-1852" data-status="pending">Edit</button>
+                                                <button class="btn btn-destructive btn-xs js-delete-row" data-entity="Product" data-name="Handmade Ceramic Mug" data-id="LM-1852">Delete</button>
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td>Organic Wildflower Honey</td>
+                                            <td>LM-2070</td>
+                                            <td>Food &amp; Grocery</td>
+                                            <td>75</td>
+                                            <td><span class="status-badge active">Live</span></td>
+                                            <td class="table-actions">
+                                                <button class="btn btn-outline btn-xs js-edit-row" data-entity="Product" data-name="Organic Wildflower Honey" data-id="LM-2070" data-status="active">Edit</button>
+                                                <button class="btn btn-destructive btn-xs js-delete-row" data-entity="Product" data-name="Organic Wildflower Honey" data-id="LM-2070">Delete</button>
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                        <div class="tab-panel" id="tab-orders" role="tabpanel" aria-labelledby="tab-orders-trigger" hidden>
+                            <h3>Orders Management</h3>
+                            <p class="tab-intro">Stay informed from checkout to delivery with actionable order controls.</p>
+                            <div class="table-toolbar">
+                                <button class="btn btn-primary btn-sm">Create Order</button>
+                                <div class="table-toolbar-actions">
+                                    <input type="search" class="table-search" placeholder="Search orders...">
+                                    <button class="btn btn-outline btn-sm">Download Report</button>
+                                </div>
+                            </div>
+                            <div class="table-scroll">
+                                <table class="data-table table-with-actions">
+                                    <thead>
+                                        <tr>
+                                            <th>Order #</th>
+                                            <th>Customer</th>
+                                            <th>Date</th>
+                                            <th>Status</th>
+                                            <th>Total</th>
+                                            <th>Actions</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td>#LM-3421</td>
+                                            <td>Mae Santos</td>
+                                            <td>Nov 7, 2025</td>
+                                            <td><span class="status-badge active">Shipped</span></td>
+                                            <td>₱7,128.50</td>
+                                            <td class="table-actions">
+                                                <button class="btn btn-outline btn-xs js-edit-row" data-entity="Order" data-name="#LM-3421" data-id="#LM-3421" data-status="shipped">Edit</button>
+                                                <button class="btn btn-destructive btn-xs js-delete-row" data-entity="Order" data-name="#LM-3421" data-id="#LM-3421">Delete</button>
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td>#LM-3418</td>
+                                            <td>Daniel Cruz</td>
+                                            <td>Nov 6, 2025</td>
+                                            <td><span class="status-badge pending">Pending</span></td>
+                                            <td>₱3,764.75</td>
+                                            <td class="table-actions">
+                                                <button class="btn btn-outline btn-xs js-edit-row" data-entity="Order" data-name="#LM-3418" data-id="#LM-3418" data-status="pending">Edit</button>
+                                                <button class="btn btn-destructive btn-xs js-delete-row" data-entity="Order" data-name="#LM-3418" data-id="#LM-3418">Delete</button>
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td>#LM-3416</td>
+                                            <td>Patricia Dizon</td>
+                                            <td>Nov 4, 2025</td>
+                                            <td><span class="status-badge active">Delivered</span></td>
+                                            <td>₱5,420.00</td>
+                                            <td class="table-actions">
+                                                <button class="btn btn-outline btn-xs js-edit-row" data-entity="Order" data-name="#LM-3416" data-id="#LM-3416" data-status="delivered">Edit</button>
+                                                <button class="btn btn-destructive btn-xs js-delete-row" data-entity="Order" data-name="#LM-3416" data-id="#LM-3416">Delete</button>
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                        <div class="tab-panel" id="tab-vendors" role="tabpanel" aria-labelledby="tab-vendors-trigger" hidden>
+                            <h3>Vendors Management</h3>
+                            <p class="tab-intro">Maintain a thriving vendor ecosystem from onboarding to performance reviews.</p>
+                            <div class="table-toolbar">
+                                <button class="btn btn-primary btn-sm">Add Vendor</button>
+                                <div class="table-toolbar-actions">
+                                    <input type="search" class="table-search" placeholder="Search vendors...">
+                                    <button class="btn btn-outline btn-sm">Download Summary</button>
+                                </div>
+                            </div>
+                            <div class="table-scroll">
+                                <table class="data-table table-with-actions">
+                                    <thead>
+                                        <tr>
+                                            <th>Vendor</th>
+                                            <th>Tier</th>
+                                            <th>Sales (30d)</th>
+                                            <th>Commission</th>
+                                            <th>Status</th>
+                                            <th>Actions</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td>Fresh Harvest Market</td>
+                                            <td>Gold</td>
+                                            <td>₱482,542</td>
+                                            <td>12%</td>
+                                            <td><span class="status-badge active">Active</span></td>
+                                            <td class="table-actions">
+                                                <button class="btn btn-outline btn-xs js-edit-row" data-entity="Vendor" data-name="Fresh Harvest Market" data-id="fresh-harvest" data-status="active">Edit</button>
+                                                <button class="btn btn-destructive btn-xs js-delete-row" data-entity="Vendor" data-name="Fresh Harvest Market" data-id="fresh-harvest">Delete</button>
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td>Artisan Crafts Co.</td>
+                                            <td>Silver</td>
+                                            <td>₱176,312</td>
+                                            <td>15%</td>
+                                            <td><span class="status-badge pending">Review</span></td>
+                                            <td class="table-actions">
+                                                <button class="btn btn-outline btn-xs js-edit-row" data-entity="Vendor" data-name="Artisan Crafts Co." data-id="artisan-crafts" data-status="pending">Edit</button>
+                                                <button class="btn btn-destructive btn-xs js-delete-row" data-entity="Vendor" data-name="Artisan Crafts Co." data-id="artisan-crafts">Delete</button>
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td>Bayani Bakes</td>
+                                            <td>Bronze</td>
+                                            <td>₱82,910</td>
+                                            <td>18%</td>
+                                            <td><span class="status-badge active">Active</span></td>
+                                            <td class="table-actions">
+                                                <button class="btn btn-outline btn-xs js-edit-row" data-entity="Vendor" data-name="Bayani Bakes" data-id="bayani-bakes" data-status="active">Edit</button>
+                                                <button class="btn btn-destructive btn-xs js-delete-row" data-entity="Vendor" data-name="Bayani Bakes" data-id="bayani-bakes">Delete</button>
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                        <div class="tab-panel" id="tab-customers" role="tabpanel" aria-labelledby="tab-customers-trigger" hidden>
+                            <h3>Customers Management</h3>
+                            <p class="tab-intro">Deliver stellar support and retention experiences across the customer lifecycle.</p>
+                            <div class="table-toolbar">
+                                <button class="btn btn-primary btn-sm">Add Customer</button>
+                                <div class="table-toolbar-actions">
+                                    <input type="search" class="table-search" placeholder="Search customers...">
+                                    <button class="btn btn-outline btn-sm">Export Audience</button>
+                                </div>
+                            </div>
+                            <div class="table-scroll">
+                                <table class="data-table table-with-actions">
+                                    <thead>
+                                        <tr>
+                                            <th>Customer</th>
+                                            <th>Email</th>
+                                            <th>Orders</th>
+                                            <th>LTV</th>
+                                            <th>Status</th>
+                                            <th>Actions</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td>Liza Reyes</td>
+                                            <td>liza.reyes@email.com</td>
+                                            <td>18</td>
+                                            <td>₱69,245</td>
+                                            <td><span class="status-badge active">VIP</span></td>
+                                            <td class="table-actions">
+                                                <button class="btn btn-outline btn-xs js-edit-row" data-entity="Customer" data-name="Liza Reyes" data-id="customer-liza-reyes" data-status="vip">Edit</button>
+                                                <button class="btn btn-destructive btn-xs js-delete-row" data-entity="Customer" data-name="Liza Reyes" data-id="customer-liza-reyes">Delete</button>
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td>Paolo Bautista</td>
+                                            <td>paolo.bautista@email.com</td>
+                                            <td>6</td>
+                                            <td>₱18,342</td>
+                                            <td><span class="status-badge pending">At Risk</span></td>
+                                            <td class="table-actions">
+                                                <button class="btn btn-outline btn-xs js-edit-row" data-entity="Customer" data-name="Paolo Bautista" data-id="customer-paolo-bautista" data-status="at-risk">Edit</button>
+                                                <button class="btn btn-destructive btn-xs js-delete-row" data-entity="Customer" data-name="Paolo Bautista" data-id="customer-paolo-bautista">Delete</button>
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td>Mae Santos</td>
+                                            <td>mae.santos@email.com</td>
+                                            <td>12</td>
+                                            <td>₱35,980</td>
+                                            <td><span class="status-badge active">Standard</span></td>
+                                            <td class="table-actions">
+                                                <button class="btn btn-outline btn-xs js-edit-row" data-entity="Customer" data-name="Mae Santos" data-id="customer-mae-santos" data-status="standard">Edit</button>
+                                                <button class="btn btn-destructive btn-xs js-delete-row" data-entity="Customer" data-name="Mae Santos" data-id="customer-mae-santos">Delete</button>
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                        <div class="tab-panel" id="tab-reports" role="tabpanel" aria-labelledby="tab-reports-trigger" hidden>
+                            <h3>Reports &amp; Analytics</h3>
+                            <p class="tab-intro">Visualise business health and uncover trends across the marketplace.</p>
+                            <div class="chart-board">
+                                <div class="chart-heading">
+                                    <div>
+                                        <h4>Sample Line Chart</h4>
+                                        <p class="chart-subtitle">Mock GMV vs Orders &bull; Last 6 months</p>
+                                    </div>
+                                    <span class="chart-chip">Sample Data</span>
+                                </div>
+                                <canvas id="reports-line-chart" width="720" height="260" aria-label="Line chart showing sample GMV and order counts" role="img"></canvas>
+                                <div class="chart-legend">
+                                    <span><span class="legend-dot legend-dot-primary"></span>GMV</span>
+                                    <span><span class="legend-dot legend-dot-secondary"></span>Orders</span>
+                                </div>
+                                <p class="chart-footnote">Replace this with your analytics provider (Chart.js, ApexCharts, etc.).</p>
+                            </div>
+                            <div class="report-insights">
+                                <article class="insight-card">
+                                    <h4>Key Highlights</h4>
+                                    <ul>
+                                        <li>GMV grew +18% MoM driven by seasonal promotions.</li>
+                                        <li>Return rate steady below 1.5% across top categories.</li>
+                                        <li>New customer cohort outperformed LTV forecast by 12%.</li>
+                                    </ul>
+                                </article>
+                                <article class="insight-card">
+                                    <h4>Next Actions</h4>
+                                    <ul>
+                                        <li>Identify vendors ready for upsell into curated collections.</li>
+                                        <li>Expand promotional slots for high-converting search keywords.</li>
+                                        <li>Automate weekly exports to Finance for reconciliation.</li>
+                                    </ul>
+                                </article>
+                            </div>
+                        </div>
+                        <div class="tab-panel" id="tab-payments" role="tabpanel" aria-labelledby="tab-payments-trigger" hidden>
+                            <h3>Payments &amp; Transactions</h3>
+                            <p>Stay on top of financial operations, settlements, and commission flows.</p>
+                            <ul>
+                                <li>Audit payment history, payout requests, and refund activity.</li>
+                                <li>Break down commissions by vendor, category, or timeframe.</li>
+                                <li>Export statements for accounting and reconcile with external systems.</li>
+                            </ul>
+                        </div>
+                        <div class="tab-panel" id="tab-settings" role="tabpanel" aria-labelledby="tab-settings-trigger" hidden>
+                            <h3>Settings</h3>
+                            <p>Configure platform policies, roles, and admin preferences.</p>
+                            <ul>
+                                <li>Update your profile, multi-factor security, and session controls.</li>
+                                <li>Manage system-wide configurations such as taxes, shipping, and locales.</li>
+                                <li>Define roles, permissions, and approval workflows.</li>
+                            </ul>
+                        </div>
+                        <div class="tab-panel" id="tab-notifications" role="tabpanel" aria-labelledby="tab-notifications-trigger" hidden>
+                            <h3>Notifications &amp; Messages</h3>
+                            <p>Coordinate communications from vendors and customers without leaving the dashboard.</p>
+                            <ul>
+                                <li>Review alerts, escalations, and service messages in one inbox.</li>
+                                <li>Respond to inquiries or assign them to the correct teammate.</li>
+                                <li>Configure notification rules for critical platform events.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+        </div>
+    </main>
+
+    <div class="modal" id="editModal" aria-hidden="true">
+        <div class="modal-content modal-large">
+            <div class="modal-header">
+                <h3 class="modal-title">Edit Record</h3>
+                <p class="modal-description">Update the selected entry.</p>
+                <button class="modal-close" type="button" aria-label="Close edit dialog">&times;</button>
+            </div>
+            <form class="modal-form" id="editModalForm">
+                <input type="hidden" name="edit-id">
+                <div class="form-group">
+                    <label>Display Name
+                        <input type="text" name="edit-name" required>
+                    </label>
+                </div>
+                <div class="form-group">
+                    <label>Status
+                        <select name="edit-status">
+                            <option value="active">Active</option>
+                            <option value="pending">Pending</option>
+                            <option value="draft">Draft</option>
+                            <option value="shipped">Shipped</option>
+                            <option value="delivered">Delivered</option>
+                            <option value="cancelled">Cancelled</option>
+                            <option value="vip">VIP</option>
+                            <option value="standard">Standard</option>
+                            <option value="at-risk">At Risk</option>
+                        </select>
+                    </label>
+                </div>
+                <div class="form-group">
+                    <label>Notes
+                        <textarea name="edit-notes" rows="3" placeholder="Optional notes about this record"></textarea>
+                    </label>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-ghost js-cancel-modal">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Save Changes</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div class="modal" id="deleteModal" aria-hidden="true">
+        <div class="modal-content modal-small">
+            <div class="modal-header">
+                <h3 class="modal-title">Confirm Deletion</h3>
+                <p class="modal-description">This action cannot be undone.</p>
+                <button class="modal-close" type="button" aria-label="Close delete dialog">&times;</button>
+            </div>
+            <div class="modal-form">
+                <p class="delete-message">Are you sure you want to remove this item?</p>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-ghost js-cancel-modal">Cancel</button>
+                <button type="button" class="btn btn-destructive js-confirm-delete">Delete</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal" id="logoutModal" aria-hidden="true">
+        <div class="modal-content modal-small">
+            <div class="modal-header">
+                <h3 class="modal-title">Confirm Logout</h3>
+                <p class="modal-description">You will be redirected to the main page.</p>
+                <button class="modal-close" type="button" aria-label="Close logout dialog">&times;</button>
+            </div>
+            <div class="modal-form">
+                <p>Are you sure you want to logout?</p>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-ghost js-cancel-modal">Stay</button>
+                <button type="button" class="btn btn-primary js-confirm-logout">Logout</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            document.querySelectorAll('.dashboard-tabs').forEach((tabsContainer) => {
+                const triggers = Array.from(tabsContainer.querySelectorAll('.tab-trigger'));
+                const panels = Array.from(tabsContainer.querySelectorAll('.tab-panel'));
+
+                const activate = (targetId) => {
+                    triggers.forEach((trigger) => {
+                        const isActive = trigger.dataset.target === targetId;
+                        trigger.classList.toggle('active', isActive);
+                        trigger.setAttribute('aria-selected', isActive ? 'true' : 'false');
+                        trigger.setAttribute('tabindex', isActive ? '0' : '-1');
+                    });
+
+                    panels.forEach((panel) => {
+                        const isActive = panel.id === targetId;
+                        panel.classList.toggle('active', isActive);
+                        if (isActive) {
+                            panel.removeAttribute('hidden');
+                        } else {
+                            panel.setAttribute('hidden', '');
+                        }
+                    });
+                };
+
+                triggers.forEach((trigger) => {
+                    trigger.addEventListener('click', () => {
+                        const target = trigger.dataset.target;
+                        if (target) activate(target);
+                    });
+
+                    trigger.addEventListener('keydown', (event) => {
+                        if (event.key !== 'ArrowRight' && event.key !== 'ArrowLeft') return;
+                        event.preventDefault();
+                        const currentIndex = triggers.indexOf(trigger);
+                        const direction = event.key === 'ArrowRight' ? 1 : -1;
+                        const nextIndex = (currentIndex + direction + triggers.length) % triggers.length;
+                        const nextTrigger = triggers[nextIndex];
+                        nextTrigger.focus();
+                        activate(nextTrigger.dataset.target);
+                    });
+                });
+            });
+
+            const lineCanvas = document.getElementById('reports-line-chart');
+            if (lineCanvas) {
+                const ctx = lineCanvas.getContext('2d');
+                const dpr = window.devicePixelRatio || 1;
+                const width = lineCanvas.clientWidth;
+                const height = lineCanvas.clientHeight;
+
+                if (dpr !== 1) {
+                    lineCanvas.width = width * dpr;
+                    lineCanvas.height = height * dpr;
+                    ctx.scale(dpr, dpr);
+                }
+
+                const gmv = [3200, 4100, 3800, 4600, 5200, 6100];
+                const orders = [120, 140, 138, 155, 172, 189];
+                const labels = ['May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct'];
+
+                const padding = { top: 32, right: 32, bottom: 36, left: 48 };
+                const chartWidth = width - padding.left - padding.right;
+                const chartHeight = height - padding.top - padding.bottom;
+                const maxGMV = Math.max(...gmv) * 1.15;
+                const maxOrders = Math.max(...orders) * 1.25;
+
+                const toXY = (value, index, seriesMax) => ({
+                    x: padding.left + (chartWidth / (labels.length - 1)) * index,
+                    y: padding.top + chartHeight * (1 - value / seriesMax),
+                });
+
+                const drawGrid = () => {
+                    ctx.strokeStyle = 'rgba(148, 163, 184, 0.35)';
+                    ctx.lineWidth = 1;
+                    ctx.setLineDash([4, 6]);
+                    ctx.beginPath();
+                    labels.forEach((_, index) => {
+                        const x = padding.left + (chartWidth / (labels.length - 1)) * index;
+                        ctx.moveTo(x, padding.top);
+                        ctx.lineTo(x, padding.top + chartHeight);
+                    });
+                    ctx.stroke();
+                    ctx.setLineDash([]);
+                };
+
+                const drawAxes = () => {
+                    ctx.strokeStyle = 'rgba(71, 85, 105, 0.7)';
+                    ctx.lineWidth = 1.2;
+                    ctx.beginPath();
+                    ctx.moveTo(padding.left, padding.top);
+                    ctx.lineTo(padding.left, padding.top + chartHeight);
+                    ctx.lineTo(padding.left + chartWidth, padding.top + chartHeight);
+                    ctx.stroke();
+                };
+
+                const drawLabels = () => {
+                    ctx.fillStyle = 'rgba(71, 85, 105, 0.9)';
+                    ctx.font = '12px "Segoe UI", sans-serif';
+                    labels.forEach((label, index) => {
+                        const { x } = toXY(0, index, 1);
+                        ctx.fillText(label, x - 12, padding.top + chartHeight + 18);
+                    });
+
+                    ctx.font = '11px "Segoe UI", sans-serif';
+                    for (let step = 0; step <= 4; step++) {
+                        const yValue = (maxGMV / 4) * step;
+                        const y = padding.top + chartHeight * (1 - step / 4);
+                        ctx.fillText(`₱${(yValue / 1000).toFixed(1)}k`, padding.left - 44, y + 4);
+                    }
+                };
+
+                const drawSeries = (series, color, max, fillGradient = null) => {
+                    ctx.strokeStyle = color;
+                    ctx.lineWidth = 2.4;
+                    ctx.beginPath();
+                    series.forEach((value, index) => {
+                        const { x, y } = toXY(value, index, max);
+                        index === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
+                    });
+                    ctx.stroke();
+
+                    if (fillGradient) {
+                        ctx.lineTo(padding.left + chartWidth, padding.top + chartHeight);
+                        ctx.lineTo(padding.left, padding.top + chartHeight);
+                        ctx.closePath();
+                        ctx.fillStyle = fillGradient;
+                        ctx.fill();
+                    }
+
+                    series.forEach((value, index) => {
+                        const { x, y } = toXY(value, index, max);
+                        ctx.fillStyle = color;
+                        ctx.beginPath();
+                        ctx.arc(x, y, 4, 0, Math.PI * 2);
+                        ctx.fill();
+                        ctx.strokeStyle = '#fff';
+                        ctx.lineWidth = 1;
+                        ctx.stroke();
+                    });
+                };
+
+                ctx.clearRect(0, 0, width, height);
+                drawGrid();
+                drawAxes();
+                drawLabels();
+
+                const gmvGradient = ctx.createLinearGradient(0, padding.top, 0, padding.top + chartHeight);
+                gmvGradient.addColorStop(0, 'rgba(59, 130, 246, 0.25)');
+                gmvGradient.addColorStop(1, 'rgba(59, 130, 246, 0)');
+                drawSeries(gmv, '#3b82f6', maxGMV, gmvGradient);
+
+                const ordersScaled = orders.map((value) => (value / maxOrders) * maxGMV * 0.6);
+                drawSeries(ordersScaled, '#14b8a6', maxGMV);
+            }
+
+            const editModal = document.getElementById('editModal');
+            const deleteModal = document.getElementById('deleteModal');
+            const logoutModal = document.getElementById('logoutModal');
+            const modalInstances = [editModal, deleteModal, logoutModal];
+
+            const openModal = (modal) => {
+                modal?.classList.add('active');
+                modal?.setAttribute('aria-hidden', 'false');
+            };
+
+            const closeModal = (modal) => {
+                modal?.classList.remove('active');
+                modal?.setAttribute('aria-hidden', 'true');
+            };
+
+            modalInstances.forEach((modal) => {
+                modal?.querySelectorAll('.modal-close, .js-cancel-modal').forEach((button) => {
+                    button.addEventListener('click', () => closeModal(modal));
+                });
+
+                modal?.addEventListener('click', (event) => {
+                    if (event.target === modal) closeModal(modal);
+                });
+            });
+
+            const editForm = document.getElementById('editModalForm');
+            const editNameInput = editForm?.querySelector('[name="edit-name"]');
+            const editStatusSelect = editForm?.querySelector('[name="edit-status"]');
+            const editIdInput = editForm?.querySelector('[name="edit-id"]');
+            const editNotes = editForm?.querySelector('[name="edit-notes"]');
+            const editTitle = editModal?.querySelector('.modal-title');
+            const editSubtitle = editModal?.querySelector('.modal-description');
+
+            document.querySelectorAll('.js-edit-row').forEach((button) => {
+                button.addEventListener('click', () => {
+                    const { entity = 'Record', name = '', id = '', status = 'active' } = button.dataset;
+                    if (editTitle) editTitle.textContent = `Edit ${entity}`;
+                    if (editSubtitle) editSubtitle.textContent = `Apply changes to ${name}`;
+                    if (editNameInput) editNameInput.value = name;
+                    if (editIdInput) editIdInput.value = id;
+                    if (editNotes) editNotes.value = '';
+
+                    if (editStatusSelect) {
+                        const existingOption = Array.from(editStatusSelect.options).find((option) => option.value === status);
+                        if (!existingOption) {
+                            const newOption = document.createElement('option');
+                            newOption.value = status;
+                            newOption.textContent = status.replace(/\b\w/g, (char) => char.toUpperCase());
+                            editStatusSelect.appendChild(newOption);
+                        }
+                        editStatusSelect.value = status;
+                    }
+
+                    openModal(editModal);
+                });
+            });
+
+            const deleteMessage = deleteModal?.querySelector('.delete-message');
+            const confirmDeleteBtn = deleteModal?.querySelector('.js-confirm-delete');
+            let pendingDelete = null;
+
+            document.querySelectorAll('.js-delete-row').forEach((button) => {
+                button.addEventListener('click', () => {
+                    const { entity = 'record', name = '', id = '' } = button.dataset;
+                    const row = button.closest('tr');
+                    pendingDelete = { entity, name, id, row };
+                    if (deleteMessage) {
+                        const displayName = name || id || entity;
+                        deleteMessage.textContent = `Are you sure you want to delete ${displayName}? This action cannot be undone.`;
+                    }
+                    openModal(deleteModal);
+                });
+            });
+
+            confirmDeleteBtn?.addEventListener('click', () => {
+                if (pendingDelete) {
+                    if (pendingDelete.row && pendingDelete.row.parentElement) {
+                        pendingDelete.row.classList.add('table-row-removing');
+                        setTimeout(() => pendingDelete.row?.remove(), 180);
+                    }
+                    console.info('Delete confirmed:', pendingDelete);
+                }
+                closeModal(deleteModal);
+                pendingDelete = null;
+            });
+
+            // Logout confirmation
+            const logoutLink = document.querySelector('.js-logout');
+            const confirmLogoutBtn = logoutModal?.querySelector('.js-confirm-logout');
+            logoutLink?.addEventListener('click', (event) => {
+                event.preventDefault();
+                openModal(logoutModal);
+            });
+            confirmLogoutBtn?.addEventListener('click', () => {
+                window.location.href = 'index.html';
+            });
+
+            editForm?.addEventListener('submit', (event) => {
+                event.preventDefault();
+                const payload = {
+                    id: editIdInput?.value,
+                    name: editNameInput?.value,
+                    status: editStatusSelect?.value,
+                    notes: editNotes?.value,
+                };
+                console.info('Edit submitted:', payload);
+                closeModal(editModal);
+            });
+        });
+    </script>
+    <script src="admin-dashboard.js"></script>
+</body>
+<html>
+
+
